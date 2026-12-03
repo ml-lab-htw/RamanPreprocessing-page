@@ -1,4 +1,4 @@
-/* Redrawn paper figures (Fig. 1 effect map, Fig. 4 model gap), figure tabs and the lightbox. */
+/* Redrawn paper figures (effect map, variance shares, model gap, selection by size) and the lightbox. */
 (function () {
   "use strict";
   const RP = window.RP;
@@ -9,7 +9,7 @@
     document.getElementById("explorer").scrollIntoView({ behavior: RP.reduced ? "auto" : "smooth" });
   }
 
-  /* ------------------------------------------------------------ Fig. 1 */
+  /* ------------------------------------------------------------ effect map */
   function effectMap(paper) {
     const F = paper.effect_map;
     const svgEl = document.getElementById("effect-svg");
@@ -143,7 +143,7 @@
     RP.bus.on("theme.effect", () => { svg.attr("data-w", null); draw(false); });
   }
 
-  /* ------------------------------------------------------------ Fig. 4 */
+  /* ------------------------------------------------------------ model gap */
   function modelGap(paper) {
     const F = paper.model_gap;
     const svgEl = document.getElementById("gap-svg");
@@ -258,7 +258,7 @@
     RP.bus.on("theme.gap", draw);
   }
 
-  /* ------------------------------------------------------------ Fig. 2 tabs, lightbox */
+  /* ------------------------------------------------------------ lightbox */
   function tabs() {
     const dlg = document.getElementById("lightbox");
     d3.selectAll("[data-zoom]").on("click", function () {
@@ -276,7 +276,7 @@
     dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
   }
 
-  /* ------------------------------------------------------------ Fig. 2: critical-difference diagrams */
+  /* ------------------------------------------------------------ variance shares */
   function variance(paper) {
     const rows = paper.variance;
     const svgEl = document.getElementById("var-svg");
@@ -340,7 +340,7 @@
     RP.bus.on("theme.var", () => { legend(); draw(false); });
   }
 
-  /* ------------------------------------------------------------ Fig. 5: in-sample vs held out */
+  /* ------------------------------------------------------------ selection by size */
   function bySize(paper) {
     const F = paper.by_size;
     const svgEl = document.getElementById("size-svg");

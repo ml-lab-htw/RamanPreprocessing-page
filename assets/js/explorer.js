@@ -379,7 +379,7 @@
   async function init() {
     [recipes, sets, paper] = await Promise.all([RP.json("data/recipes.json"), RP.json("data/sets.json"), RP.json("data/paper.json")]);
     recipeMap = Object.fromEntries(recipes.recipes.map((r) => [r.key, r]));
-    paper.recipe_ranks.forEach(function (d, k) { ranks[d.recipe] = { reg: k + 1 }; }); /* Table 4 is sorted by the regression median */
+    paper.recipe_ranks.forEach(function (d, k) { ranks[d.recipe] = { reg: k + 1 }; }); /* the recipe ranks are sorted by the regression median */
     rawChart = SpecChart(document.getElementById("raw-chart"), 210);
     procChart = SpecChart(document.getElementById("proc-chart"), 280);
     rawChart.peers = [procChart]; procChart.peers = [rawChart];
