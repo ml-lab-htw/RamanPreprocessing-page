@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Raman Preprocessing Benchmark</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="26 preprocessing recipes, 15 models from chemometrics to tabular foundation models, 103 Raman tasks from 38 public datasets. Click through the recipes on real and synthetic spectra.">
+<meta name="description" content="26 preprocessing recipes, 15 models from chemometrics to tabular foundation models, 118 Raman tasks from 46 public datasets. Click through the recipes on real and synthetic spectra.">
 <meta property="og:title" content="Does machine learning on Raman spectra still need preprocessing?">
-<meta property="og:description" content="A benchmark from chemometrics to tabular foundation models: 26 recipes, 15 models, 103 tasks, 38 datasets.">
+<meta property="og:description" content="A benchmark from chemometrics to tabular foundation models: 26 recipes, 15 models, 118 tasks, 46 datasets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -23,6 +23,7 @@
       <a href="#explorer">Recipe explorer</a>
       <a href="#benchmark">Benchmark</a>
       <a href="#results">Results</a>
+      <a href="#families">Model families</a>
       <a href="#selection">Choosing a recipe</a>
       <a href="#use">Use it</a>
       <a href="#cite">Cite</a>
@@ -71,8 +72,8 @@
       <div class="stats">
         <div class="stat"><b data-count="26">26</b><span>preprocessing recipes</span></div>
         <div class="stat"><b data-count="15">15</b><span>models in five families</span></div>
-        <div class="stat"><b data-count="103">103</b><span>regression and classification tasks</span></div>
-        <div class="stat"><b data-count="38">38</b><span>public Raman datasets</span></div>
+        <div class="stat"><b data-count="118">118</b><span>regression and classification tasks</span></div>
+        <div class="stat"><b data-count="46">46</b><span>public Raman datasets</span></div>
       </div>
     </div>
   </section>
@@ -85,21 +86,19 @@
         <h2>Model first, then the recipe for that model</h2>
       </div>
       <div class="abstract">
-        <p>Raman models now monitor bioreactors, identify bacteria and screen body fluids for disease, and each of them depends on a preprocessing choice made before training.
-        Most evidence for that choice comes from studies of few datasets and few models, and tabular foundation models (TFMs) have rarely been tested on Raman spectra.
-        In a large-scale benchmark, we apply 26 preprocessing recipes, fixed sequences of steps such as smoothing, baseline correction and normalization, to 15 models, from partial least squares (PLS) to TFMs, on 103 regression and classification tasks from 38 public datasets.</p>
-        <p>The choice of model changes the error more than the choice of recipe, and which recipe helps depends on the model.
-        Choosing the recipe per task by cross-validation (CV) within the training data lowers the error most, by a median of 16% against no preprocessing, and rarely makes a model much worse, also on small datasets.
-        A recipe fixed per model family is a cheaper default that gains less, and descriptors of the dataset did not improve on it.
-        Recipes with SNV or a scatter correction help most, whereas the second derivative often makes a model worse.
-        Machine learning on Raman spectra still benefits from preprocessing, but the TFMs benefit least, and without it they are at least as good as the other models with it, better in regression and on par in classification.
-        A TFM on the raw spectra is therefore a sound default.
+        <p>Raman models now monitor bioreactors, identify bacteria, and screen body fluids for disease, and all of them depend on a preprocessing choice made before training.
+        Most evidence for that choice comes from studies involving few datasets and models, and tabular foundation models (TFMs) have rarely been tested on Raman spectra.
+        In a large-scale benchmark, we apply 26 preprocessing recipes, fixed sequences of steps such as smoothing, baseline correction, and normalization, to 15 models, from partial least squares (PLS) to TFMs, on 118 regression and classification tasks across 46 public datasets.</p>
+        <p>The model affects the error more than the recipe: even with its best recipe selected retrospectively, no other model clearly outperforms the TFMs on raw spectra.
+        Preprocessing gains most for the models that are weakest without it and least for the TFMs; in regression, recipes with standard normal variate (SNV) or scatter correction help most, whereas the second derivative often worsens model performance.
+        Choosing the recipe per task by cross-validation yields the largest gains, but one recipe per model family is a cheaper default that also improves on no preprocessing, and predicting the recipe from dataset properties did not improve on this default.
+        Machine learning on Raman spectra therefore still benefits from preprocessing, but less than from the choice of model.
         The 26 recipes are available in an open-source Python package with a scikit-learn interface, together with all code and the scores of every configuration.</p>
       </div>
       <div class="keys">
-        <div class="key reveal"><b>69%</b><p>of the variance in regression RMSE across a target's configurations comes from the model, against 10% from the recipe (medians over targets).</p></div>
-        <div class="key reveal"><b>−16%</b><p>median change in RMSE against no preprocessing when the recipe is chosen per task by CV inside the training folds.</p></div>
-        <div class="key reveal"><b>−8%</b><p>median change in RMSE from plain SNV over all (model, target) pairs, at almost no extra training time.</p></div>
+        <div class="key reveal"><b>70%</b><p>of the variance in regression RMSE across a target's configurations comes from the model, against 8% from the recipe (medians over targets).</p></div>
+        <div class="key reveal"><b>−16.9%</b><p>median change in RMSE against no preprocessing when the recipe is chosen per task by CV inside the training folds.</p></div>
+        <div class="key reveal"><b>−7.9%</b><p>median change in RMSE from plain SNV over all (model, target) pairs, at almost no extra training time.</p></div>
       </div>
     </div>
   </section>
@@ -152,22 +151,22 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Benchmark</div>
-        <h2>Every recipe for every model, on 103 targets</h2>
+        <h2>Every recipe for every model, on 118 targets</h2>
         <p class="lede">Every model is fitted with each of the 26 recipes on every target of its task type, in 3-fold cross-validation. Regression is scored by RMSE and classification by balanced accuracy, always as the change against the unprocessed spectrum.</p>
       </div>
 
       <figure class="fig reveal" id="tab1">
         <div class="fig-head"><span class="fig-num">Table 1</span>
-          <span class="fig-claim">Earlier studies fixed preprocessing, tuned it, or varied it on few datasets or model families; this work reports the effect of each of 26 recipes for 15 models from all 5 families on 103 targets.</span></div>
+          <span class="fig-claim">Earlier studies fixed preprocessing, tuned it, or varied it on few datasets or model families; this work reports the effect of each of 26 recipes for 15 models from all 5 families on 118 targets.</span></div>
         <div class="panel scroll-x"><table class="data" id="t1"></table></div>
         <figcaption class="fig-desc">Models with varied preprocessing: how many models of each family (chemometric and other linear models, kernel methods, tree ensembles, deep networks, foundation models) have their preprocessing varied. Recipe effects: whether the effect of each preprocessing option is reported, not only the result after tuning. For RamanBench the counts are those of its preprocessing sensitivity check.</figcaption>
       </figure>
 
       <figure class="fig reveal" id="tab2">
         <div class="fig-head"><span class="fig-num">Table 2</span>
-          <span class="fig-claim">Four filters take the 162 targets of RamanBench v1 to the 103 targets of the benchmark; the targets with fewer than 50 labeled spectra form a separate ablation.</span></div>
+          <span class="fig-claim">Three filters take the 162 targets of RamanBench v1 to the 118 targets of the benchmark.</span></div>
         <div class="panel scroll-x"><table class="data" id="t2"></table></div>
-        <figcaption class="fig-desc">The filters apply from top to bottom, each to what the filters above it leave. The second and third are RamanBench's own exclusions, decided on its model sweep. A dataset counts as removed once all of its targets are gone.</figcaption>
+        <figcaption class="fig-desc">The filters are applied from top to bottom, each to what the filters above it leave; the second and third are the exclusions used in RamanBench, decided on its model sweep. Removed: datasets and targets that the filter removes, a dataset counting once all of its targets are gone. RamanBench v1 admits only datasets with at least 10 labeled spectra and removes classes with fewer than 9 spectra, so no further size filter is applied.</figcaption>
       </figure>
 
       <figure class="fig reveal" id="tab3">
@@ -184,77 +183,82 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Results</div>
-        <h2>What each recipe does, model by model</h2>
+        <h2>The model matters more than the recipe</h2>
       </div>
 
-      <figure class="fig reveal" id="fig1">
+      <figure class="fig reveal" id="fig-absolute">
         <div class="fig-head"><span class="fig-num">Fig. 1</span>
-          <span class="fig-claim">Recipes that contain SNV improve the chemometric models, the SVM and the tree ensembles in both task types; the TFMs change much less, and the deep networks gain mainly from pooling.</span></div>
+          <span class="fig-claim">Without preprocessing the best model predicts most datasets well, a typical model far fewer.</span></div>
         <div class="toolbar">
-          <div class="seg" id="fig1-seg" role="group" aria-label="Task type">
-            <button type="button" data-task="regression" aria-pressed="true">Regression · RMSE</button>
-            <button type="button" data-task="classification" aria-pressed="false">Classification · balanced accuracy</button>
-          </div>
           <span class="spacer"></span>
-          <div class="legend" id="fig1-legend"></div>
-          <button class="btn" type="button" data-zoom data-src="assets/figures/effect_map.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
+          <button class="btn" type="button" data-zoom data-src="assets/figures/absolute_performance.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
         </div>
-        <div class="panel scroll-x"><svg class="chart" id="fig1-svg" role="img" aria-label="Effect map: change against no preprocessing per recipe and model family"></svg></div>
-        <figcaption class="fig-desc">Cells: median change against <code>none</code> over the (model, target) pairs of a family, in RMSE (%, 91 targets) or balanced accuracy (pp, 13 targets); blue is better, numbers mark changes of at least 5% or 2 pp. Whiskers: median over the pairs of all models with dataset-clustered 95% bootstrap interval, colored where it excludes zero. Right: median training time relative to <code>none</code>. Rows sorted by the regression median. Hover a cell for its numbers, click a row to open the recipe in the explorer.</figcaption>
+        <div class="panel paper-fig"><img src="assets/figures/absolute_performance.svg" alt="Best and median model per dataset without preprocessing: R squared for regression, balanced accuracy for classification" loading="lazy"></div>
+        <figcaption class="fig-desc">One bar per dataset, sorted by the best model: (a) median R² over the dataset's regression targets of the best model without preprocessing, each averaged over the three outer folds, drawn from R² = 0, the score of predicting the mean of the test targets; (b) balanced accuracy of the best model without preprocessing on each classification dataset, one target each, drawn from chance, 1/K for K classes, marked by a tick. Orange: the median model, the median over all models without preprocessing (per regression dataset, the median over its targets). Dashed lines: R² = 0.90 and balanced accuracy = 0.80.</figcaption>
       </figure>
 
-      <figure class="fig reveal" id="tab4">
-        <div class="fig-head"><span class="fig-num">Table 4</span>
-          <span class="fig-claim">Most recipes lower the regression error significantly, few raise balanced accuracy.</span></div>
-        <div class="panel scroll-x"><table class="data" id="t4"></table></div>
-        <figcaption class="fig-desc">ΔRMSE, ΔBA: median change against <code>none</code> over (model, target) pairs; the bar spans the 25th to 75th percentile of the pairs. Gray where the 95% bootstrap interval of the median includes zero. Worse: share of pairs at least 5% or 2 pp worse than <code>none</code>. Click a column header to sort.</figcaption>
-      </figure>
-
-      <figure class="fig reveal" id="fig2">
+      <figure class="fig reveal" id="fig-variance">
         <div class="fig-head"><span class="fig-num">Fig. 2</span>
-          <span class="fig-claim">In regression 21 of the 25 recipes rank significantly above no preprocessing, in classification eight, all containing SNV, and in neither task type can the leading recipes be ordered further.</span></div>
-        <div class="toolbar">
-          <div class="seg" id="fig2-seg" role="group" aria-label="Task type">
-            <button type="button" data-task="regression" aria-pressed="true">Regression</button>
-            <button type="button" data-task="classification" aria-pressed="false">Classification</button>
-          </div>
-          <span class="spacer"></span>
-          <button class="btn" type="button" data-zoom data-src="assets/figures/cd_diagram_regression.svg assets/figures/cd_diagram_classification.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
-        </div>
-        <div class="panel scroll-x"><svg class="chart" id="fig2-svg" role="img" aria-label="Critical-difference diagram of the recipes"></svg></div>
-        <figcaption class="fig-desc">Critical-difference diagrams: each recipe sits at its mean rank over the (model, target) pairs (1 = best). Recipes joined by a bar are not significantly different at the 5% level (Nemenyi test), and bars that include <code>none</code> are gray. N: number of (model, target) pairs. Hover a recipe to see which groups it belongs to; click it to open it in the explorer.</figcaption>
-      </figure>
-
-      <figure class="fig reveal" id="fig3">
-        <div class="fig-head"><span class="fig-num">Fig. 3</span>
           <span class="fig-claim">The choice of model changes the score far more than the choice of recipe.</span></div>
         <div class="toolbar">
-          <div class="seg align" id="fig3-legend" role="group" aria-label="Align a component"></div>
+          <div class="seg align" id="var-legend" role="group" aria-label="Align a component"></div>
           <span class="spacer"></span>
           <button class="btn" type="button" data-zoom data-src="assets/figures/variance_shares.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
         </div>
-        <div class="panel scroll-x"><svg class="chart" id="fig3-svg" role="img" aria-label="Variance shares of model, recipe and interaction"></svg></div>
-        <figcaption class="fig-desc">Shares of the variance in log RMSE (regression) or balanced accuracy (classification) across a target's configurations explained by the model, the recipe and their interaction, from a two-way ANOVA per target. The part of the interaction that fold-to-fold noise alone would produce is shown separately. Medians over targets (they need not add up to 100%), for all models and for the four TFMs alone. Click a component to line it up at the left in every row.</figcaption>
+        <div class="panel scroll-x"><svg class="chart" id="var-svg" role="img" aria-label="Variance shares of model, recipe and interaction"></svg></div>
+        <figcaption class="fig-desc">Among the TFMs the recipe share is larger only because the four models perform similarly. Shares of the variance in log RMSE (regression) or balanced accuracy (classification) across a target's configurations explained by the model, the recipe and their interaction, with the part of the interaction that fold-to-fold noise alone would produce shown separately, from a two-way ANOVA per target; the interaction exceeds the fold-to-fold noise (p &lt; 0.05) on all 106 regression and 11 of the 12 classification targets. Medians over targets (they need not add up to 100%), for all models and for the four TFMs alone. Click a component to line it up at the left in every row.</figcaption>
       </figure>
 
-      <figure class="fig reveal" id="fig4">
-        <div class="fig-head"><span class="fig-num">Fig. 4</span>
-          <span class="fig-claim">Even with its best recipe per target, PLS stays far from the best configuration of a regression target, whereas Kumo comes close without any preprocessing.</span></div>
+      <figure class="fig reveal" id="fig-gap">
+        <div class="fig-head"><span class="fig-num">Fig. 3</span>
+          <span class="fig-claim">The farther a model is from the best configuration without preprocessing, the more preprocessing moves it, but no model reaches the TFMs on raw spectra.</span></div>
         <div class="toolbar">
-          <div class="seg" id="fig4-seg" role="group" aria-label="Recipe choice">
+          <div class="seg" id="gap-seg" role="group" aria-label="Recipe choice">
             <button type="button" data-rule="all" aria-pressed="true">All four</button>
             <button type="button" data-rule="none" aria-pressed="false">No preprocessing</button>
             <button type="button" data-rule="global" aria-pressed="false">Global recipe</button>
             <button type="button" data-rule="cv" aria-pressed="false">Per-task CV</button>
             <button type="button" data-rule="oracle" aria-pressed="false">Oracle</button>
           </div>
-          <button class="btn" id="fig4-play" type="button">
+          <button class="btn" id="gap-play" type="button">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Step through</button>
           <span class="spacer"></span>
           <button class="btn" type="button" data-zoom data-src="assets/figures/model_gap.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
         </div>
-        <div class="panel scroll-x"><svg class="chart" id="fig4-svg" role="img" aria-label="Median RMSE above the best configuration per model"></svg></div>
-        <figcaption class="fig-desc">Median RMSE of each model above the best of the 364 configurations of each regression target: without preprocessing, with the global recipe <code>bc_snv_avgpool</code>, with the recipe chosen per task by CV on the training folds, and with the oracle, the model's best recipe for each target chosen on the test folds (an upper bound). Model names colored by family.</figcaption>
+        <div class="panel scroll-x"><svg class="chart" id="gap-svg" role="img" aria-label="Median RMSE above the best configuration per model"></svg></div>
+        <figcaption class="fig-desc">Median RMSE of each model above the best of the 364 configurations of each regression target: without preprocessing, with the global recipe <code>bc_snv_avgpool</code>, with the recipe chosen per task by CV on the training folds, and with the oracle, the model's best recipe for each target chosen on the test folds (an upper bound).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="families">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Model families</div>
+        <h2>Which recipes help which model family</h2>
+      </div>
+
+      <figure class="fig reveal" id="fig-effect">
+        <div class="fig-head"><span class="fig-num">Fig. 4</span>
+          <span class="fig-claim">Recipes that contain SNV improve the chemometric models, the SVM and the tree ensembles in both task types; the TFMs change much less, and the deep networks gain mainly from pooling.</span></div>
+        <div class="toolbar">
+          <div class="seg" id="effect-seg" role="group" aria-label="Task type">
+            <button type="button" data-task="regression" aria-pressed="true">Regression · RMSE</button>
+            <button type="button" data-task="classification" aria-pressed="false">Classification · balanced accuracy</button>
+          </div>
+          <span class="spacer"></span>
+          <div class="legend" id="effect-legend"></div>
+          <button class="btn" type="button" data-zoom data-src="assets/figures/effect_map.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
+        </div>
+        <div class="panel scroll-x"><svg class="chart" id="effect-svg" role="img" aria-label="Effect map: change against no preprocessing per recipe and model family"></svg></div>
+        <figcaption class="fig-desc">Scatter correction (<code>msc</code>, <code>emsc</code>) helps in regression but not in classification; smoothing alone, column-wise scaling, decimation and the second derivative bring little in either. Cells: median change against <code>none</code> over the (model, target) pairs of a family, in RMSE (%, 106 targets) or balanced accuracy (pp, 12 targets); blue is better, numbers mark changes of at least 5% or 2 pp. Whiskers: median over the pairs of all models with dataset-clustered 95% bootstrap interval, colored where it excludes zero. Right: median training time relative to <code>none</code>. Rows sorted by the regression median. Hover a cell for its numbers, click a row to open the recipe in the explorer.</figcaption>
+      </figure>
+
+      <figure class="fig reveal" id="tab-family">
+        <div class="fig-head"><span class="fig-num">Table 4</span>
+          <span class="fig-claim">In regression choosing per task by CV beats both the family and the global recipe in every family.</span></div>
+        <div class="panel scroll-x"><table class="data" id="t-family"></table></div>
+        <figcaption class="fig-desc">Median change in RMSE against no preprocessing (%, negative = better) over the family's (model, target) pairs, with its 95% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle. Worse: share of pairs with higher RMSE than no preprocessing. The family recipe shown is chosen on all datasets; each dataset is scored with the choice made on all other datasets.</figcaption>
       </figure>
     </div>
   </section>
@@ -263,48 +267,28 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Choosing a recipe</div>
-        <h2>Fixed per family, or chosen per task by CV</h2>
-        <p class="lede">A recipe can be fixed for all models (global), fixed per model family or per model on other datasets, or chosen for each task by cross-validation inside its training folds. The oracle picks the best recipe on the test folds and only bounds what a choice could gain.</p>
+        <h2>Choosing a recipe for a new dataset</h2>
+        <p class="lede">A recipe can be fixed for all models (global) or per model family on other datasets, or chosen for each task by cross-validation inside its training folds. The oracle picks the best recipe on the test folds and only bounds what a choice could gain.</p>
       </div>
 
-      <figure class="fig reveal" id="tab5">
+      <figure class="fig reveal" id="tab-rules">
         <div class="fig-head"><span class="fig-num">Table 5</span>
-          <span class="fig-claim">In regression choosing per task by CV beats both fixed recipes in every family except the deep networks, where the global recipe (bc_snv_avgpool) does better.</span></div>
-        <div class="panel scroll-x"><table class="data" id="t5"></table></div>
-        <figcaption class="fig-desc">Median change in RMSE against no preprocessing (%, negative = better) over the family's (model, target) pairs, with its 95% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle. Worse: share of pairs with higher RMSE than no preprocessing. The family recipe shown is chosen on all datasets; each dataset is scored with the choice made on all other datasets.</figcaption>
+          <span class="fig-claim">Per-task CV is the best and most reliable selection rule.</span></div>
+        <div class="panel scroll-x"><table class="data" id="t-rules"></table></div>
+        <figcaption class="fig-desc">Change against <code>none</code> pooled over models: median over (model, target) pairs with its 95% bootstrap interval (drawn as the bar; RMSE: negative = better), gray where it includes zero; bold: largest gain and fewest pairs worse, without the oracle. Worse: pairs worse than <code>none</code> (%). Oracle: the best recipe per pair chosen on its test folds, an upper bound. Per-task CV against the family recipe on the same pairs: a median of 3.7% lower RMSE (1.2 to 7.7) and 1.3 pp higher balanced accuracy (0.6 to 3.3), better on 63% and 74% of the pairs.</figcaption>
       </figure>
 
-      <figure class="fig reveal" id="fig5">
+      <figure class="fig reveal" id="fig-size">
         <div class="fig-head"><span class="fig-num">Fig. 5</span>
-          <span class="fig-claim">The gain of a fixed recipe shrinks on datasets that were not used to choose it, yet for most models it still improves on no preprocessing there.</span></div>
+          <span class="fig-claim">Per-task CV gains more than the global and family recipes at every dataset size.</span></div>
         <div class="toolbar">
-          <button class="btn" id="fig5-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Replay</button>
-          <div class="legend"><span><b style="font-weight:700">|</b>&nbsp; chosen and scored on all datasets</span><span><i style="background:var(--muted)"></i>held out, interval excludes 0</span><span><i style="border:1.6px solid var(--muted);background:transparent"></i>held out, interval includes 0</span></div>
-          <span class="spacer"></span>
-          <button class="btn" type="button" data-zoom data-src="assets/figures/sensitivity_vs_heldout.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
-        </div>
-        <div class="panel scroll-x"><svg class="chart" id="fig5-svg" role="img" aria-label="In-sample against held-out gain of each model's best recipe"></svg></div>
-        <figcaption class="fig-desc">Each model's best recipe, median change against <code>none</code> over the targets: chosen and scored on all datasets (tick), and chosen on a random half of the dataset families and scored on the others (point: median over 200 splits; line: 95% dataset-clustered bootstrap interval, filled when it excludes zero). (a) RMSE, (b) balanced accuracy. The replay moves each point from the in-sample gain to the held-out gain.</figcaption>
-      </figure>
-
-      <figure class="fig reveal" id="tab6">
-        <div class="fig-head"><span class="fig-num">Table 6</span>
-          <span class="fig-claim">Per-task CV gains most among the selection rules and is worse than none on the fewest (model, target) pairs.</span></div>
-        <div class="panel scroll-x"><table class="data" id="t6"></table></div>
-        <figcaption class="fig-desc">Change against <code>none</code> pooled over models: median over (model, target) pairs with its 95% bootstrap interval (drawn as the bar; RMSE: negative = better), gray where it includes zero; bold: largest gain without the oracle. Worse: pairs worse than <code>none</code> (%). Other families: the target's dataset family is held out as well.</figcaption>
-      </figure>
-
-      <figure class="fig reveal" id="fig6">
-        <div class="fig-head"><span class="fig-num">Fig. 6</span>
-          <span class="fig-claim">From 50 spectra per-task CV gains more than a fixed recipe; below 50 spectra it is no better than the family recipe.</span></div>
-        <div class="toolbar">
-          <div class="seg" id="fig6-legend" role="group" aria-label="Show or hide a rule"></div>
-          <button class="btn" id="fig6-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Replay</button>
+          <div class="seg" id="size-legend" role="group" aria-label="Show or hide a rule"></div>
+          <button class="btn" id="size-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Replay</button>
           <span class="spacer"></span>
           <button class="btn" type="button" data-zoom data-src="assets/figures/selection_by_size.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
         </div>
-        <div class="panel scroll-x"><svg class="chart" id="fig6-svg" role="img" aria-label="Selection rules by number of labeled spectra"></svg></div>
-        <figcaption class="fig-desc">Regression, 13 models (all but GBM, which predicts a constant on the small-data targets). Groups by number of labeled spectra: the small-data ablation (&lt;50) and four groups of benchmark targets; two of them come from only four datasets each, so the boundaries are not thresholds. Points: targets, median change in RMSE against <code>none</code> over the models; bars: group medians; numbers on top: share of targets worse than <code>none</code> (%). Hover a point to link the three rules of that target; click a rule above to hide it.</figcaption>
+        <div class="panel scroll-x"><svg class="chart" id="size-svg" role="img" aria-label="Selection rules by number of labeled spectra"></svg></div>
+        <figcaption class="fig-desc">Regression, 13 models (all but GBM, which predicts a constant on the smallest targets). Points: targets, median change in RMSE against <code>none</code> over the models, on a log-ratio axis; bars: group medians; numbers on top: share of targets worse than <code>none</code> (%). Groups by number of labeled spectra. Hover a point to link the three rules of that target; click a rule above to hide it.</figcaption>
       </figure>
     </div>
   </section>
@@ -317,10 +301,10 @@
         <h2>Four rules for a new Raman dataset</h2>
       </div>
       <div class="rules">
-        <div class="rule reveal"><h3>Choose the model first</h3><p>It moves the error most: the model explains a median of 69% of the variance in regression RMSE, the recipe 10%.</p></div>
-        <div class="rule reveal"><h3>In regression, start from the family recipe</h3><p><code>snv</code> for the chemometric models, <code>all</code> for the SVM at its default hyperparameters (<code>bc_sg_msc</code> when they are tuned), <code>prep_ensemble</code> for the tree ensembles and <code>bc_snv_avgpool</code> for the deep networks. For the TFMs no fixed recipe gains much; their family recipe, <code>msc</code>, lowers the error by about 5%.</p></div>
-        <div class="rule reveal"><h3>Where the compute allows, choose per task by CV</h3><p>Inside the training folds. In regression this roughly doubled the gain of SNV without seeing any test fold.</p></div>
-        <div class="rule reveal"><h3>Check a fixed recipe against the unprocessed spectrum</h3><p>The per-task choice already includes it; its failures became rarer with more data but did not disappear.</p></div>
+        <div class="rule reveal"><h3>Choose the model first</h3><p>It moves the error most: the model explains a median of 70% of the variance in regression RMSE, the recipe 8%. A TFM on the raw spectra is a sound default in both task types, though not TabICLv2, which needs preprocessing.</p></div>
+        <div class="rule reveal"><h3>Where the compute allows, choose per task by CV</h3><p>Inside the training folds. In regression it beats the family recipe on most (model, target) pairs, and for the chemometric models it is the reliable choice. Below 100 labeled spectra prefer it to a recipe chosen in advance.</p></div>
+        <div class="rule reveal"><h3>Otherwise start from the family recipe</h3><p><code>snv</code> for the chemometric models, <code>all</code> for the SVM at its default hyperparameters (<code>bc_sg_msc</code> when they are tuned), <code>prep_ensemble</code> for the tree ensembles, <code>bc_snv_avgpool</code> for the deep networks and <code>msc</code> for the TFMs, for which no recipe gains much. In classification, start from the global recipe, <code>sg_rubberband_snv</code>.</p></div>
+        <div class="rule reveal"><h3>Check a recipe chosen in advance against the unprocessed spectrum</h3><p>Also fit the model without preprocessing and keep the better of the two by cross-validation; per-task CV already compares every recipe with no preprocessing. Avoid the second derivative.</p></div>
       </div>
       <div class="two" style="margin-top:28px">
         <div>

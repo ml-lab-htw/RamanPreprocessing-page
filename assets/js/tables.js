@@ -100,60 +100,13 @@
       "<circle cx='" + x(med) + "' cy='9' r='3.8' fill='" + col + "'/></svg>";
   }
 
-  function table4(rows) {
-    const T = d3.select("#t4");
-    const cols = [
-      { k: "recipe", label: "Recipe", get: (d) => d.recipe },
-      { k: "reg", label: "ΔRMSE (%)", get: (d) => d.reg.median },
-      { k: "regiqr", label: "pairs, 25th–75th pct.", get: null },
-      { k: "regw", label: "Worse (%)", get: (d) => d.reg.worse },
-      { k: "cls", label: "ΔBA (pp)", get: (d) => -d.cls.median },
-      { k: "clsiqr", label: "pairs, 25th–75th pct.", get: null },
-      { k: "clsw", label: "Worse (%)", get: (d) => d.cls.worse }
-    ];
-    const th = T.append("thead");
-    const g = th.append("tr");
-    g.append("th");
-    g.append("th").attr("class", "grp").attr("colspan", 3).text("Regression (lower is better)");
-    g.append("th").attr("class", "grp").attr("colspan", 3).text("Classification (higher is better)");
-    const hr = th.append("tr").selectAll("th").data(cols).join("th").attr("class", (d) => (d.get ? "sort" : null))
-      .style("text-align", (d) => (d.k.endsWith("iqr") ? "center" : null)).text((d) => d.label);
-    const tb = T.append("tbody");
-    let sortKey = "reg", asc = true;
-    function render() {
-      const c = cols.find((x) => x.k === sortKey);
-      const data = rows.slice().sort((a, b) => {
-        const va = c.get(a), vb = c.get(b);
-        const r = typeof va === "string" ? va.localeCompare(vb) : va - vb;
-        return asc ? r : -r;
-      });
-      hr.attr("aria-sort", (d) => (d.k === sortKey ? (asc ? "ascending" : "descending") : null));
-      tb.selectAll("tr").data(data, (d) => d.recipe).join("tr").order().html(function (d) {
-        const rg = d.reg.significant ? "" : " gray", cg = d.cls.significant ? "" : " gray";
-        return "<td><button type='button' class='rlink'>" + d.recipe + "</button></td>" +
-          "<td class='" + rg + "'>" + M(d.reg.text) + "</td>" +
-          "<td class='bar' title='" + M(d.reg.iqr[0]) + " … " + M(d.reg.iqr[1]) + "'>" + iqrBar(d.reg.iqr[0], d.reg.iqr[1], d.reg.median, [-32, 12], d.reg.significant, true) + "</td>" +
-          "<td>" + d.reg.worse + "</td>" +
-          "<td class='" + cg + "'>" + M(d.cls.text) + "</td>" +
-          "<td class='bar' title='" + M(d.cls.iqr[0]) + " … " + M(d.cls.iqr[1]) + "'>" + iqrBar(d.cls.iqr[0], d.cls.iqr[1], d.cls.median, [-4, 10], d.cls.significant, false) + "</td>" +
-          "<td>" + d.cls.worse + "</td>";
-      }).select("button").on("click", (ev, d) => goToRecipe(d.recipe));
-    }
-    hr.filter((d) => d.get).on("click", function (ev, d) {
-      if (sortKey === d.k) asc = !asc; else { sortKey = d.k; asc = true; }
-      render();
-    });
-    render();
-    RP.bus.on("theme.t4", render);
-  }
-
   function med(c) {
     return "<span class='" + (c.gray ? "gray" : "") + (c.bold ? " bold" : "") + "'>" + M(c.median) +
       "<span class='ci'>[" + M(c.ci[0]) + ", " + M(c.ci[1]) + "]</span></span>";
   }
 
-  function table5(rows) {
-    const T = d3.select("#t5");
+  function familyRecipes(rows) {
+    const T = d3.select("#t-family");
     const th = T.append("thead");
     const g = th.append("tr");
     g.append("th");
@@ -180,24 +133,21 @@
     });
   }
 
-  function table6(rows) {
-    const T = d3.select("#t6");
+  function selectionRules(rows) {
+    const T = d3.select("#t-rules");
     const th = T.append("thead");
     const g = th.append("tr");
-    g.append("th").attr("colspan", 2);
+    g.append("th");
     g.append("th").attr("class", "grp").attr("colspan", 3).text("RMSE (%)");
     g.append("th").attr("class", "grp").attr("colspan", 3).text("Balanced accuracy (pp)");
-    th.append("tr").selectAll("th").data(["Rule", "Chosen on", "Median", "", "Worse", "Median", "", "Worse"])
-      .join("th").attr("class", (d, i) => (i < 2 ? "l" : null)).text((d) => d);
+    th.append("tr").selectAll("th").data(["Rule", "Median", "", "Worse", "Median", "", "Worse"])
+      .join("th").attr("class", (d, i) => (i < 1 ? "l" : null)).text((d) => d);
     const tb = T.append("tbody");
-    let last = null;
     rows.forEach(function (r) {
       const tr = tb.append("tr").attr("class", r.rule === "Oracle" ? "total" : null);
-      tr.append("td").attr("class", "l").style("font-weight", 600).text(r.rule === last ? "" : r.rule);
-      last = r.rule;
-      tr.append("td").attr("class", "l").text(r.chosen_on);
+      tr.append("td").attr("class", "l").style("font-weight", 600).text(r.rule);
       tr.append("td").html(med(r.rmse));
-      tr.append("td").attr("class", "bar").html(iqrBar(r.rmse.ci[0], r.rmse.ci[1], Number(r.rmse.median), [-32, 4], !r.rmse.gray, true));
+      tr.append("td").attr("class", "bar").html(iqrBar(r.rmse.ci[0], r.rmse.ci[1], Number(r.rmse.median), [-34, 4], !r.rmse.gray, true));
       tr.append("td").text(r.rmse.worse);
       tr.append("td").html(med(r.ba));
       tr.append("td").attr("class", "bar").html(iqrBar(r.ba.ci[0], r.ba.ci[1], Number(r.ba.median), [-1, 8], !r.ba.gray, false));
@@ -216,8 +166,8 @@
 
   RP.tables = {
     init: function (paper, recipes, sets) {
-      table1(paper.table1); table2(paper.table2); table3(recipes); table4(paper.table4);
-      table5(paper.table5); table6(paper.table6); credits(sets);
+      table1(paper.table1); table2(paper.table2); table3(recipes);
+      familyRecipes(paper.family_recipes); selectionRules(paper.selection_rules); credits(sets);
     }
   };
 })();

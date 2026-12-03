@@ -52,14 +52,13 @@ def test_every_sample_has_every_recipe_with_the_axis_length(s):
 
 def test_paper_json_shapes():
     p = load("paper.json")
-    assert len(p["table4"]) == 25 and len(p["table5"]) == 6 and len(p["table6"]) == 5
-    assert len(p["fig4"]["rows"]) == 14 and len(p["fig1"]["order"]) == 25
-    assert {r["recipe"] for r in p["table4"]} == set(p["fig1"]["order"])
+    assert len(p["recipe_ranks"]) == 25 and len(p["family_recipes"]) == 6 and len(p["selection_rules"]) == 4
+    assert len(p["model_gap"]["rows"]) == 14 and len(p["effect_map"]["order"]) == 25
+    assert {r["recipe"] for r in p["recipe_ranks"]} == set(p["effect_map"]["order"])
     # numbers stated in the paper's captions and text
-    assert [sum(r["vs_none"] == "better" for r in p["fig2"][t]["ranks"]) for t in ("regression", "classification")] == [10, 7]
-    assert round(p["fig3"][0]["shares"]["model"]) == 69 and round(p["fig3"][0]["shares"]["recipe"]) == 10
-    assert [g["n"] for g in p["fig6"]["groups"]] == [15, 13, 28, 29, 21] and p["fig6"]["n_models"] == 13
-    assert len(p["fig5"]["regression"]) == 14 and len(p["fig5"]["classification"]) == 15
+    assert round(p["variance"][0]["shares"]["model"]) == 70 and round(p["variance"][0]["shares"]["recipe"]) == 8
+    assert [g["n"] for g in p["by_size"]["groups"]] == [15, 13, 28, 29, 21] and p["by_size"]["n_models"] == 13
+    assert p["table2"][-1]["targets"] == 118 and p["table1"]["ours"][0][1] == "46 (118)"
 
 
 @needs_paper
@@ -67,9 +66,9 @@ def test_tables_match_the_paper_tex():
     import build_paper_data as b
     p = load("paper.json")
     assert p["table2"] == b.table2(PAPER)
-    assert p["table4"] == b.table4(PAPER)
-    assert p["table5"] == b.table5(PAPER)
-    assert p["table6"] == b.table6(PAPER)
+    assert p["recipe_ranks"] == b.recipe_ranks(PAPER)
+    assert p["family_recipes"] == b.family_recipes(PAPER)
+    assert p["selection_rules"] == b.selection_rules(PAPER)
     b.check_table1(PAPER, p["table1"])
 
 

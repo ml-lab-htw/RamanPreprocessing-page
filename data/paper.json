@@ -159,7 +159,7 @@
   "ours": [
    [
     "This work",
-    "38 (103)",
+    "46 (118)",
     "26",
     "5",
     "1",
@@ -170,20 +170,6 @@
     "Both",
     "Raman",
     "Yes"
-   ],
-   [
-    "small-data ablation",
-    "10 (15)",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
    ]
   ]
  },
@@ -237,41 +223,29 @@
    "regression": 106
   },
   {
-   "step": "Small data",
-   "criterion": "Fewer than 50 labeled spectra",
-   "removed": [
-    8,
-    15
-   ],
-   "datasets": 38,
-   "targets": 103,
-   "classification": 12,
-   "regression": 91
-  },
-  {
    "step": "Main benchmark",
    "criterion": "",
    "removed": [
     null,
     null
    ],
-   "datasets": 38,
-   "targets": 103,
+   "datasets": 46,
+   "targets": 118,
    "classification": 12,
-   "regression": 91
+   "regression": 106
   }
  ],
- "table4": [
+ "recipe_ranks": [
   {
    "recipe": "bc_snv_avgpool",
    "reg": {
     "median": -10.8,
     "text": "-10.8",
     "iqr": [
-     -29.0,
-     2.0
+     -30.0,
+     3.0
     ],
-    "worse": 21,
+    "worse": 22,
     "significant": true
    },
    "cls": {
@@ -288,13 +262,13 @@
   {
    "recipe": "bc_sg_snv",
    "reg": {
-    "median": -9.9,
-    "text": "-9.9",
+    "median": -9.7,
+    "text": "-9.7",
     "iqr": [
-     -27.0,
-     2.0
+     -28.0,
+     3.0
     ],
-    "worse": 21,
+    "worse": 22,
     "significant": true
    },
    "cls": {
@@ -314,10 +288,10 @@
     "median": -9.6,
     "text": "-9.6",
     "iqr": [
-     -27.0,
-     2.0
+     -28.0,
+     3.0
     ],
-    "worse": 22,
+    "worse": 23,
     "significant": true
    },
    "cls": {
@@ -337,10 +311,10 @@
     "median": -8.4,
     "text": "-8.4",
     "iqr": [
-     -26.0,
+     -27.0,
      2.0
     ],
-    "worse": 20,
+    "worse": 21,
     "significant": true
    },
    "cls": {
@@ -360,10 +334,10 @@
     "median": -8.4,
     "text": "-8.4",
     "iqr": [
-     -25.0,
-     3.0
+     -26.0,
+     4.0
     ],
-    "worse": 23,
+    "worse": 24,
     "significant": true
    },
    "cls": {
@@ -378,38 +352,15 @@
    }
   },
   {
-   "recipe": "snv",
-   "reg": {
-    "median": -7.9,
-    "text": "-7.9",
-    "iqr": [
-     -23.0,
-     -0.0
-    ],
-    "worse": 14,
-    "significant": true
-   },
-   "cls": {
-    "median": 1.1,
-    "text": "+1.1",
-    "iqr": [
-     -0.2,
-     6.8
-    ],
-    "worse": 11,
-    "significant": true
-   }
-  },
-  {
    "recipe": "bc_snv",
    "reg": {
-    "median": -7.8,
-    "text": "-7.8",
+    "median": -8.0,
+    "text": "-8.0",
     "iqr": [
-     -24.0,
-     2.0
+     -26.0,
+     3.0
     ],
-    "worse": 21,
+    "worse": 23,
     "significant": true
    },
    "cls": {
@@ -424,15 +375,61 @@
    }
   },
   {
-   "recipe": "msc",
+   "recipe": "snv",
    "reg": {
-    "median": -7.7,
-    "text": "-7.7",
+    "median": -7.9,
+    "text": "-7.9",
     "iqr": [
-     -22.0,
+     -24.0,
      0.0
     ],
-    "worse": 15,
+    "worse": 16,
+    "significant": true
+   },
+   "cls": {
+    "median": 1.1,
+    "text": "+1.1",
+    "iqr": [
+     -0.2,
+     6.8
+    ],
+    "worse": 11,
+    "significant": true
+   }
+  },
+  {
+   "recipe": "emsc",
+   "reg": {
+    "median": -7.8,
+    "text": "-7.8",
+    "iqr": [
+     -26.0,
+     2.0
+    ],
+    "worse": 20,
+    "significant": true
+   },
+   "cls": {
+    "median": 0.0,
+    "text": "+0.0",
+    "iqr": [
+     -2.3,
+     3.5
+    ],
+    "worse": 28,
+    "significant": false
+   }
+  },
+  {
+   "recipe": "msc",
+   "reg": {
+    "median": -7.6,
+    "text": "-7.6",
+    "iqr": [
+     -23.0,
+     1.0
+    ],
+    "worse": 17,
     "significant": true
    },
    "cls": {
@@ -449,13 +446,13 @@
   {
    "recipe": "sg_d1_snv",
    "reg": {
-    "median": -7.5,
-    "text": "-7.5",
+    "median": -6.4,
+    "text": "-6.4",
     "iqr": [
      -23.0,
-     6.0
+     9.0
     ],
-    "worse": 26,
+    "worse": 29,
     "significant": true
    },
    "cls": {
@@ -470,84 +467,15 @@
    }
   },
   {
-   "recipe": "emsc",
-   "reg": {
-    "median": -7.2,
-    "text": "-7.2",
-    "iqr": [
-     -24.0,
-     2.0
-    ],
-    "worse": 19,
-    "significant": true
-   },
-   "cls": {
-    "median": 0.0,
-    "text": "+0.0",
-    "iqr": [
-     -2.3,
-     3.5
-    ],
-    "worse": 28,
-    "significant": false
-   }
-  },
-  {
-   "recipe": "all",
-   "reg": {
-    "median": -6.4,
-    "text": "-6.4",
-    "iqr": [
-     -24.0,
-     10.0
-    ],
-    "worse": 31,
-    "significant": true
-   },
-   "cls": {
-    "median": 0.6,
-    "text": "+0.6",
-    "iqr": [
-     -3.6,
-     8.0
-    ],
-    "worse": 32,
-    "significant": false
-   }
-  },
-  {
-   "recipe": "airpls_snv",
-   "reg": {
-    "median": -5.8,
-    "text": "-5.8",
-    "iqr": [
-     -21.0,
-     5.0
-    ],
-    "worse": 26,
-    "significant": true
-   },
-   "cls": {
-    "median": 1.1,
-    "text": "+1.1",
-    "iqr": [
-     -1.1,
-     8.9
-    ],
-    "worse": 14,
-    "significant": false
-   }
-  },
-  {
    "recipe": "gcu_lvse",
    "reg": {
-    "median": -5.5,
-    "text": "-5.5",
+    "median": -5.6,
+    "text": "-5.6",
     "iqr": [
-     -22.0,
-     5.0
+     -23.0,
+     7.0
     ],
-    "worse": 26,
+    "worse": 27,
     "significant": true
    },
    "cls": {
@@ -562,15 +490,61 @@
    }
   },
   {
+   "recipe": "airpls_snv",
+   "reg": {
+    "median": -5.6,
+    "text": "-5.6",
+    "iqr": [
+     -22.0,
+     7.0
+    ],
+    "worse": 28,
+    "significant": true
+   },
+   "cls": {
+    "median": 1.1,
+    "text": "+1.1",
+    "iqr": [
+     -1.1,
+     8.9
+    ],
+    "worse": 14,
+    "significant": false
+   }
+  },
+  {
+   "recipe": "all",
+   "reg": {
+    "median": -5.2,
+    "text": "-5.2",
+    "iqr": [
+     -24.0,
+     13.0
+    ],
+    "worse": 33,
+    "significant": true
+   },
+   "cls": {
+    "median": 0.6,
+    "text": "+0.6",
+    "iqr": [
+     -3.6,
+     8.0
+    ],
+    "worse": 32,
+    "significant": false
+   }
+  },
+  {
    "recipe": "arpls_snv",
    "reg": {
-    "median": -5.5,
-    "text": "-5.5",
+    "median": -4.9,
+    "text": "-4.9",
     "iqr": [
      -21.0,
-     6.0
+     8.0
     ],
-    "worse": 27,
+    "worse": 29,
     "significant": true
    },
    "cls": {
@@ -587,10 +561,10 @@
   {
    "recipe": "prep_ensemble",
    "reg": {
-    "median": -4.6,
-    "text": "-4.6",
+    "median": -4.7,
+    "text": "-4.7",
     "iqr": [
-     -20.0,
+     -21.0,
      2.0
     ],
     "worse": 20,
@@ -608,38 +582,15 @@
    }
   },
   {
-   "recipe": "crr_snv",
-   "reg": {
-    "median": -3.9,
-    "text": "-3.9",
-    "iqr": [
-     -18.0,
-     5.0
-    ],
-    "worse": 26,
-    "significant": true
-   },
-   "cls": {
-    "median": 0.7,
-    "text": "+0.7",
-    "iqr": [
-     -1.1,
-     6.3
-    ],
-    "worse": 16,
-    "significant": false
-   }
-  },
-  {
    "recipe": "gcu",
    "reg": {
     "median": -3.5,
     "text": "-3.5",
     "iqr": [
-     -19.0,
-     8.0
+     -21.0,
+     10.0
     ],
-    "worse": 30,
+    "worse": 32,
     "significant": true
    },
    "cls": {
@@ -654,15 +605,38 @@
    }
   },
   {
+   "recipe": "crr_snv",
+   "reg": {
+    "median": -3.0,
+    "text": "-3.0",
+    "iqr": [
+     -17.0,
+     8.0
+    ],
+    "worse": 30,
+    "significant": false
+   },
+   "cls": {
+    "median": 0.7,
+    "text": "+0.7",
+    "iqr": [
+     -1.1,
+     6.3
+    ],
+    "worse": 16,
+    "significant": false
+   }
+  },
+  {
    "recipe": "bc_sg",
    "reg": {
-    "median": -2.1,
-    "text": "-2.1",
+    "median": -1.9,
+    "text": "-1.9",
     "iqr": [
-     -16.0,
-     4.0
+     -15.0,
+     5.0
     ],
-    "worse": 21,
+    "worse": 24,
     "significant": true
    },
    "cls": {
@@ -679,13 +653,13 @@
   {
    "recipe": "bc",
    "reg": {
-    "median": -1.9,
-    "text": "-1.9",
+    "median": -1.8,
+    "text": "-1.8",
     "iqr": [
      -13.0,
-     3.0
+     5.0
     ],
-    "worse": 22,
+    "worse": 24,
     "significant": true
    },
    "cls": {
@@ -700,36 +674,13 @@
    }
   },
   {
-   "recipe": "sg_d2_snv",
-   "reg": {
-    "median": -1.0,
-    "text": "-1.0",
-    "iqr": [
-     -16.0,
-     22.0
-    ],
-    "worse": 38,
-    "significant": false
-   },
-   "cls": {
-    "median": 0.6,
-    "text": "+0.6",
-    "iqr": [
-     -4.0,
-     6.8
-    ],
-    "worse": 33,
-    "significant": false
-   }
-  },
-  {
    "recipe": "lvse",
    "reg": {
     "median": -0.3,
     "text": "-0.3",
     "iqr": [
-     -16.0,
-     12.0
+     -17.0,
+     13.0
     ],
     "worse": 38,
     "significant": false
@@ -748,10 +699,10 @@
   {
    "recipe": "avgpool",
    "reg": {
-    "median": -0.1,
-    "text": "-0.1",
+    "median": -0.0,
+    "text": "-0.0",
     "iqr": [
-     -5.0,
+     -4.0,
      2.0
     ],
     "worse": 15,
@@ -815,15 +766,38 @@
    }
   },
   {
+   "recipe": "sg_d2_snv",
+   "reg": {
+    "median": 0.0,
+    "text": "+0.0",
+    "iqr": [
+     -15.0,
+     31.0
+    ],
+    "worse": 41,
+    "significant": false
+   },
+   "cls": {
+    "median": 0.6,
+    "text": "+0.6",
+    "iqr": [
+     -4.0,
+     6.8
+    ],
+    "worse": 33,
+    "significant": false
+   }
+  },
+  {
    "recipe": "decimate",
    "reg": {
-    "median": 0.3,
-    "text": "+0.3",
+    "median": 0.1,
+    "text": "+0.1",
     "iqr": [
      -2.0,
      5.0
     ],
-    "worse": 26,
+    "worse": 25,
     "significant": false
    },
    "cls": {
@@ -838,14 +812,14 @@
    }
   }
  ],
- "table5": [
+ "family_recipes": [
   {
    "family": "Chemometric (4)",
    "global": {
-    "median": "-10.7",
+    "median": "-12.1",
     "ci": [
-     -17.6,
-     -3.5
+     -20.7,
+     -5.1
     ],
     "gray": false,
     "bold": false,
@@ -853,30 +827,30 @@
    },
    "family_recipe": {
     "recipe": "snv",
-    "median": "-10.3",
+    "median": "-9.5",
     "ci": [
      -17.6,
-     -2.1
+     -2.6
     ],
     "gray": false,
     "bold": false,
-    "worse": 31
+    "worse": 33
    },
    "per_task_cv": {
-    "median": "-16.6",
+    "median": "-18.2",
     "ci": [
-     -22.2,
-     -10.7
+     -25.3,
+     -13.0
     ],
     "gray": false,
     "bold": true,
-    "worse": 16
+    "worse": 18
    },
    "oracle": {
-    "median": "-23.0",
+    "median": "-25.0",
     "ci": [
-     -28.8,
-     -19.7
+     -31.6,
+     -20.3
     ],
     "gray": false,
     "bold": false
@@ -885,10 +859,10 @@
   {
    "family": "SVM (1)",
    "global": {
-    "median": "-5.3",
+    "median": "-4.9",
     "ci": [
-     -21.8,
-     -0.1
+     -14.6,
+     -0.3
     ],
     "gray": false,
     "bold": false,
@@ -896,30 +870,30 @@
    },
    "family_recipe": {
     "recipe": "all",
-    "median": "-23.5",
+    "median": "-23.3",
     "ci": [
-     -35.8,
-     -12.2
+     -34.3,
+     -13.0
     ],
     "gray": false,
     "bold": false,
     "worse": 15
    },
    "per_task_cv": {
-    "median": "-32.1",
+    "median": "-34.1",
     "ci": [
-     -41.9,
-     -22.0
+     -42.7,
+     -22.9
     ],
     "gray": false,
     "bold": true,
     "worse": 8
    },
    "oracle": {
-    "median": "-34.4",
+    "median": "-35.3",
     "ci": [
-     -42.5,
-     -22.9
+     -43.1,
+     -24.5
     ],
     "gray": false,
     "bold": false
@@ -928,41 +902,41 @@
   {
    "family": "Tree ensembles (3)",
    "global": {
-    "median": "-23.2",
+    "median": "-22.0",
     "ci": [
-     -31.9,
-     -16.7
+     -29.9,
+     -16.3
     ],
     "gray": false,
     "bold": false,
-    "worse": 8
+    "worse": 10
    },
    "family_recipe": {
     "recipe": "prep_ensemble",
-    "median": "-24.2",
+    "median": "-24.1",
     "ci": [
-     -32.8,
+     -31.7,
      -18.1
     ],
     "gray": false,
     "bold": false,
-    "worse": 4
+    "worse": 6
    },
    "per_task_cv": {
-    "median": "-32.4",
+    "median": "-31.7",
     "ci": [
-     -39.6,
-     -25.3
+     -38.4,
+     -23.6
     ],
     "gray": false,
     "bold": true,
-    "worse": 3
+    "worse": 4
    },
    "oracle": {
-    "median": "-38.5",
+    "median": "-37.5",
     "ci": [
-     -46.7,
-     -29.9
+     -45.3,
+     -30.2
     ],
     "gray": false,
     "bold": false
@@ -971,41 +945,41 @@
   {
    "family": "Deep networks (2)",
    "global": {
-    "median": "-11.7",
+    "median": "-10.8",
     "ci": [
-     -20.2,
+     -19.2,
      -4.2
-    ],
-    "gray": false,
-    "bold": true,
-    "worse": 27
-   },
-   "family_recipe": {
-    "recipe": "bc_snv_avgpool",
-    "median": "-11.7",
-    "ci": [
-     -20.2,
-     -4.2
-    ],
-    "gray": false,
-    "bold": true,
-    "worse": 27
-   },
-   "per_task_cv": {
-    "median": "-10.7",
-    "ci": [
-     -21.0,
-     -4.1
     ],
     "gray": false,
     "bold": false,
-    "worse": 22
+    "worse": 29
+   },
+   "family_recipe": {
+    "recipe": "bc_snv_avgpool",
+    "median": "-6.2",
+    "ci": [
+     -12.8,
+     -1.9
+    ],
+    "gray": false,
+    "bold": false,
+    "worse": 33
+   },
+   "per_task_cv": {
+    "median": "-12.3",
+    "ci": [
+     -23.8,
+     -6.4
+    ],
+    "gray": false,
+    "bold": true,
+    "worse": 20
    },
    "oracle": {
-    "median": "-20.8",
+    "median": "-21.5",
     "ci": [
-     -30.6,
-     -13.2
+     -32.1,
+     -14.9
     ],
     "gray": false,
     "bold": false
@@ -1014,10 +988,10 @@
   {
    "family": "TFMs (4)",
    "global": {
-    "median": "-3.0",
+    "median": "-3.2",
     "ci": [
-     -8.2,
-     0.7
+     -9.0,
+     0.5
     ],
     "gray": true,
     "bold": false,
@@ -1025,30 +999,30 @@
    },
    "family_recipe": {
     "recipe": "msc",
-    "median": "-5.4",
+    "median": "-5.8",
     "ci": [
-     -8.6,
-     -3.1
-    ],
-    "gray": false,
-    "bold": false,
-    "worse": 29
-   },
-   "per_task_cv": {
-    "median": "-6.1",
-    "ci": [
-     -10.7,
+     -9.5,
      -3.2
     ],
     "gray": false,
+    "bold": false,
+    "worse": 30
+   },
+   "per_task_cv": {
+    "median": "-6.4",
+    "ci": [
+     -10.7,
+     -3.4
+    ],
+    "gray": false,
     "bold": true,
-    "worse": 31
+    "worse": 32
    },
    "oracle": {
-    "median": "-16.1",
+    "median": "-18.5",
     "ci": [
-     -25.4,
-     -11.6
+     -30.9,
+     -13.5
     ],
     "gray": false,
     "bold": false
@@ -1060,55 +1034,54 @@
     "median": "-10.8",
     "ci": [
      -15.8,
-     -6.5
+     -6.4
     ],
     "gray": false,
     "bold": false,
-    "worse": 29
+    "worse": 30
    },
    "family_recipe": {
     "recipe": "per family",
-    "median": "-12.0",
+    "median": "-11.3",
     "ci": [
-     -17.2,
-     -8.1
+     -16.1,
+     -8.3
     ],
     "gray": false,
     "bold": false,
-    "worse": 23
+    "worse": 26
    },
    "per_task_cv": {
-    "median": "-16.2",
+    "median": "-16.9",
     "ci": [
-     -21.6,
-     -11.7
+     -22.8,
+     -12.8
     ],
     "gray": false,
     "bold": true,
-    "worse": 18
+    "worse": 19
    },
    "oracle": {
-    "median": "-23.9",
+    "median": "-25.8",
     "ci": [
-     -30.9,
-     -20.0
+     -32.7,
+     -21.3
     ],
     "gray": false,
     "bold": false
    }
   }
  ],
- "table6": [
+ "selection_rules": [
   {
    "rule": "Global",
-   "chosen_on": "all datasets",
    "rmse": {
     "median": "-10.8",
     "ci": [
      -15.8,
-     -6.5
+     -6.4
     ],
-    "worse": 29,
+    "worse": 30,
     "gray": false,
     "bold": false
    },
@@ -1125,14 +1098,13 @@
   },
   {
    "rule": "Family",
-   "chosen_on": "other datasets",
    "rmse": {
-    "median": "-12.0",
+    "median": "-11.3",
     "ci": [
-     -17.2,
-     -8.1
+     -16.1,
+     -8.3
     ],
-    "worse": 23,
+    "worse": 26,
     "gray": false,
     "bold": false
    },
@@ -1148,39 +1120,14 @@
    }
   },
   {
-   "rule": "Family",
-   "chosen_on": "other families",
-   "rmse": {
-    "median": "-10.6",
-    "ci": [
-     -14.9,
-     -7.5
-    ],
-    "worse": 26,
-    "gray": false,
-    "bold": false
-   },
-   "ba": {
-    "median": "+0.8",
-    "ci": [
-     -0.0,
-     2.0
-    ],
-    "worse": 37,
-    "gray": true,
-    "bold": false
-   }
-  },
-  {
    "rule": "Per-task CV",
-   "chosen_on": "training folds",
    "rmse": {
-    "median": "-16.2",
+    "median": "-16.9",
     "ci": [
-     -21.6,
-     -11.7
+     -22.8,
+     -12.8
     ],
-    "worse": 18,
+    "worse": 19,
     "gray": false,
     "bold": true
    },
@@ -1197,12 +1144,11 @@
   },
   {
    "rule": "Oracle",
-   "chosen_on": "test folds",
    "rmse": {
-    "median": "-23.9",
+    "median": "-25.8",
     "ci": [
-     -30.9,
-     -20.0
+     -32.7,
+     -21.3
     ],
     "worse": 0,
     "gray": false,
@@ -1220,32 +1166,32 @@
    }
   }
  ],
- "fig1": {
+ "effect_map": {
   "order": [
    "bc_snv_avgpool",
    "bc_sg_snv",
    "wavelet_bc_snv",
    "sg_rubberband_snv",
    "bc_sg_msc",
-   "snv",
    "bc_snv",
+   "snv",
+   "emsc",
    "msc",
    "sg_d1_snv",
-   "emsc",
-   "all",
-   "airpls_snv",
    "gcu_lvse",
+   "airpls_snv",
+   "all",
    "arpls_snv",
    "prep_ensemble",
-   "crr_snv",
    "gcu",
+   "crr_snv",
    "bc_sg",
    "bc",
-   "sg_d2_snv",
    "lvse",
    "avgpool",
    "sg",
    "stdscale",
+   "sg_d2_snv",
    "decimate"
   ],
   "families": [
@@ -1259,681 +1205,681 @@
    {
     "task": "regression",
     "recipe": "airpls_snv",
-    "median": -7.84,
-    "lo": -14.99,
-    "hi": -0.01,
-    "worse": 35.4,
-    "pairs": 364,
+    "median": -8.76,
+    "lo": -16.32,
+    "hi": -1.18,
+    "worse": 35.1,
+    "pairs": 424,
     "family": "Chemometric"
    },
    {
     "task": "regression",
     "recipe": "all",
-    "median": -5.14,
-    "lo": -13.05,
-    "hi": 4.81,
-    "worse": 42.6,
-    "pairs": 364,
+    "median": -5.13,
+    "lo": -12.88,
+    "hi": 4.35,
+    "worse": 43.2,
+    "pairs": 424,
     "family": "Chemometric"
    },
    {
     "task": "regression",
     "recipe": "arpls_snv",
-    "median": -6.48,
-    "lo": -13.86,
-    "hi": 2.65,
-    "worse": 38.2,
-    "pairs": 364,
+    "median": -6.97,
+    "lo": -15.36,
+    "hi": 1.09,
+    "worse": 37.7,
+    "pairs": 424,
     "family": "Chemometric"
    },
    {
     "task": "regression",
     "recipe": "avgpool",
-    "median": 0.38,
-    "lo": 0.0,
-    "hi": 1.11,
-    "worse": 61.0,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc",
-    "median": -0.77,
-    "lo": -3.03,
-    "hi": 0.51,
-    "worse": 43.4,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg",
-    "median": -0.84,
-    "lo": -3.28,
-    "hi": 0.39,
-    "worse": 44.2,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg_msc",
-    "median": -7.54,
-    "lo": -12.35,
-    "hi": 3.11,
-    "worse": 36.3,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg_snv",
-    "median": -10.63,
-    "lo": -18.49,
-    "hi": -5.14,
-    "worse": 28.8,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_snv",
-    "median": -9.44,
-    "lo": -16.88,
-    "hi": -2.07,
-    "worse": 31.3,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_snv_avgpool",
-    "median": -10.67,
-    "lo": -17.84,
-    "hi": -3.73,
-    "worse": 32.7,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "crr_snv",
-    "median": -3.57,
-    "lo": -14.72,
-    "hi": 5.14,
-    "worse": 43.1,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "decimate",
-    "median": 0.31,
-    "lo": 0.0,
-    "hi": 1.58,
-    "worse": 58.2,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "emsc",
-    "median": -9.94,
-    "lo": -15.03,
-    "hi": -2.04,
-    "worse": 29.9,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "gcu",
-    "median": -0.35,
-    "lo": -3.05,
-    "hi": 1.71,
-    "worse": 48.6,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "gcu_lvse",
-    "median": 1.26,
-    "lo": -1.63,
-    "hi": 5.26,
-    "worse": 53.6,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "lvse",
-    "median": 5.66,
-    "lo": 2.12,
-    "hi": 10.36,
-    "worse": 66.8,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "msc",
-    "median": -9.8,
-    "lo": -14.94,
-    "hi": -1.31,
-    "worse": 31.9,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "prep_ensemble",
-    "median": -4.63,
-    "lo": -7.58,
-    "hi": -1.65,
-    "worse": 27.2,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "sg",
-    "median": 0.17,
-    "lo": 0.0,
-    "hi": 0.44,
-    "worse": 56.9,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "sg_d1_snv",
-    "median": -6.33,
-    "lo": -12.23,
-    "hi": 2.06,
-    "worse": 36.0,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "sg_d2_snv",
-    "median": -0.32,
-    "lo": -5.36,
-    "hi": 21.3,
-    "worse": 49.7,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "sg_rubberband_snv",
-    "median": -8.93,
-    "lo": -16.79,
-    "hi": -2.99,
-    "worse": 29.4,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "snv",
-    "median": -11.66,
-    "lo": -17.94,
-    "hi": -3.99,
-    "worse": 27.2,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "stdscale",
-    "median": 3.74,
-    "lo": 0.02,
-    "hi": 9.99,
-    "worse": 61.0,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "wavelet_bc_snv",
-    "median": -10.5,
-    "lo": -17.76,
-    "hi": -2.88,
-    "worse": 30.2,
-    "pairs": 364,
-    "family": "Chemometric"
-   },
-   {
-    "task": "regression",
-    "recipe": "airpls_snv",
-    "median": -2.88,
-    "lo": -5.58,
-    "hi": 0.15,
-    "worse": 36.8,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "all",
-    "median": -0.41,
-    "lo": -7.44,
-    "hi": 3.09,
-    "worse": 46.7,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "arpls_snv",
-    "median": -2.24,
-    "lo": -5.26,
-    "hi": 2.13,
-    "worse": 39.6,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "avgpool",
-    "median": -9.82,
-    "lo": -15.66,
-    "hi": -5.1,
-    "worse": 24.7,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc",
-    "median": -0.34,
-    "lo": -1.99,
-    "hi": 0.44,
-    "worse": 44.5,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg",
-    "median": -1.2,
-    "lo": -4.69,
-    "hi": -0.08,
-    "worse": 36.3,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg_msc",
-    "median": -3.52,
-    "lo": -7.67,
-    "hi": -0.03,
-    "worse": 35.2,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg_snv",
-    "median": -5.6,
-    "lo": -9.5,
-    "hi": -0.89,
-    "worse": 32.4,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_snv",
-    "median": -3.46,
-    "lo": -6.51,
-    "hi": 0.33,
-    "worse": 40.1,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_snv_avgpool",
-    "median": -11.7,
-    "lo": -20.12,
-    "hi": -4.27,
-    "worse": 27.5,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "crr_snv",
-    "median": -0.37,
-    "lo": -3.36,
-    "hi": 1.01,
-    "worse": 47.3,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "decimate",
-    "median": -2.76,
-    "lo": -7.71,
-    "hi": 1.67,
-    "worse": 42.9,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "emsc",
-    "median": -0.93,
-    "lo": -2.86,
-    "hi": 1.12,
-    "worse": 42.9,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "gcu",
-    "median": -0.7,
-    "lo": -9.99,
-    "hi": 2.99,
-    "worse": 46.7,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "gcu_lvse",
-    "median": -0.56,
-    "lo": -8.17,
-    "hi": 5.98,
-    "worse": 48.4,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "lvse",
-    "median": 3.8,
-    "lo": -3.24,
-    "hi": 10.11,
-    "worse": 56.6,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "msc",
-    "median": -1.14,
-    "lo": -3.43,
-    "hi": 1.15,
-    "worse": 41.8,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "prep_ensemble",
-    "median": 2.68,
-    "lo": 0.59,
-    "hi": 8.85,
-    "worse": 66.5,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "sg",
-    "median": -1.45,
-    "lo": -2.28,
-    "hi": -0.9,
-    "worse": 34.6,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "sg_d1_snv",
-    "median": -3.76,
-    "lo": -7.57,
-    "hi": 0.07,
-    "worse": 36.8,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "sg_d2_snv",
-    "median": 0.05,
-    "lo": -1.24,
-    "hi": 4.71,
-    "worse": 50.5,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "sg_rubberband_snv",
-    "median": -4.03,
-    "lo": -9.73,
-    "hi": -0.13,
-    "worse": 34.6,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "snv",
-    "median": -3.44,
-    "lo": -5.66,
-    "hi": -0.63,
-    "worse": 31.3,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "stdscale",
-    "median": 2.72,
-    "lo": -1.44,
-    "hi": 7.72,
-    "worse": 58.8,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "wavelet_bc_snv",
-    "median": -4.51,
-    "lo": -8.87,
-    "hi": -0.11,
-    "worse": 35.7,
-    "pairs": 182,
-    "family": "Deep learning"
-   },
-   {
-    "task": "regression",
-    "recipe": "airpls_snv",
-    "median": -8.12,
-    "lo": -19.79,
-    "hi": -2.27,
-    "worse": 24.2,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "all",
-    "median": -23.48,
-    "lo": -36.33,
-    "hi": -12.18,
-    "worse": 15.4,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "arpls_snv",
-    "median": -4.93,
-    "lo": -16.68,
-    "hi": -0.4,
-    "worse": 26.4,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "avgpool",
-    "median": 0.13,
-    "lo": 0.02,
-    "hi": 0.5,
-    "worse": 79.1,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc",
-    "median": -2.9,
-    "lo": -15.24,
-    "hi": -0.11,
-    "worse": 25.3,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg",
-    "median": -1.86,
-    "lo": -16.46,
-    "hi": -0.05,
-    "worse": 29.7,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg_msc",
-    "median": -4.59,
-    "lo": -16.53,
-    "hi": -0.58,
-    "worse": 26.4,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_sg_snv",
-    "median": -6.15,
-    "lo": -21.9,
-    "hi": -0.59,
-    "worse": 24.2,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_snv",
-    "median": -7.6,
-    "lo": -22.39,
-    "hi": -2.35,
-    "worse": 19.8,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "bc_snv_avgpool",
-    "median": -5.3,
-    "lo": -22.11,
-    "hi": -0.26,
-    "worse": 28.6,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "crr_snv",
-    "median": -0.17,
-    "lo": -2.79,
-    "hi": 2.97,
-    "worse": 46.2,
-    "pairs": 91,
-    "family": "Kernel methods"
-   },
-   {
-    "task": "regression",
-    "recipe": "decimate",
-    "median": 0.06,
+    "median": 0.26,
     "lo": 0.01,
-    "hi": 0.55,
-    "worse": 73.6,
-    "pairs": 91,
+    "hi": 0.86,
+    "worse": 60.8,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc",
+    "median": -1.25,
+    "lo": -3.68,
+    "hi": 0.14,
+    "worse": 41.3,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg",
+    "median": -1.25,
+    "lo": -4.51,
+    "hi": 0.03,
+    "worse": 42.7,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg_msc",
+    "median": -8.99,
+    "lo": -14.27,
+    "hi": 0.77,
+    "worse": 35.6,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg_snv",
+    "median": -12.6,
+    "lo": -20.68,
+    "hi": -5.68,
+    "worse": 29.2,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_snv",
+    "median": -10.85,
+    "lo": -18.42,
+    "hi": -3.22,
+    "worse": 30.9,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_snv_avgpool",
+    "median": -12.08,
+    "lo": -19.83,
+    "hi": -4.57,
+    "worse": 32.5,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "crr_snv",
+    "median": -1.63,
+    "lo": -12.96,
+    "hi": 6.6,
+    "worse": 47.2,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "decimate",
+    "median": 0.02,
+    "lo": 0.0,
+    "hi": 0.87,
+    "worse": 54.7,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "emsc",
+    "median": -10.93,
+    "lo": -16.13,
+    "hi": -3.78,
+    "worse": 28.5,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "gcu",
+    "median": -0.53,
+    "lo": -3.63,
+    "hi": 1.7,
+    "worse": 48.1,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "gcu_lvse",
+    "median": 0.08,
+    "lo": -3.13,
+    "hi": 4.54,
+    "worse": 50.2,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "lvse",
+    "median": 4.31,
+    "lo": 1.21,
+    "hi": 8.69,
+    "worse": 63.9,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "msc",
+    "median": -9.63,
+    "lo": -15.46,
+    "hi": -2.21,
+    "worse": 31.8,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "prep_ensemble",
+    "median": -4.68,
+    "lo": -7.32,
+    "hi": -2.05,
+    "worse": 23.8,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "sg",
+    "median": 0.04,
+    "lo": 0.0,
+    "hi": 0.36,
+    "worse": 56.1,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "sg_d1_snv",
+    "median": -6.37,
+    "lo": -13.08,
+    "hi": 1.96,
+    "worse": 37.5,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "sg_d2_snv",
+    "median": 1.07,
+    "lo": -4.26,
+    "hi": 27.25,
+    "worse": 52.8,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "sg_rubberband_snv",
+    "median": -9.81,
+    "lo": -18.5,
+    "hi": -3.8,
+    "worse": 28.3,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "snv",
+    "median": -12.71,
+    "lo": -18.96,
+    "hi": -4.49,
+    "worse": 27.6,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "stdscale",
+    "median": 3.1,
+    "lo": -0.11,
+    "hi": 8.53,
+    "worse": 59.0,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "wavelet_bc_snv",
+    "median": -12.15,
+    "lo": -19.38,
+    "hi": -5.44,
+    "worse": 30.0,
+    "pairs": 424,
+    "family": "Chemometric"
+   },
+   {
+    "task": "regression",
+    "recipe": "airpls_snv",
+    "median": -1.83,
+    "lo": -4.14,
+    "hi": 0.34,
+    "worse": 40.1,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "all",
+    "median": 0.05,
+    "lo": -3.78,
+    "hi": 6.03,
+    "worse": 51.9,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "arpls_snv",
+    "median": -0.88,
+    "lo": -4.01,
+    "hi": 2.36,
+    "worse": 43.4,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "avgpool",
+    "median": -10.08,
+    "lo": -16.84,
+    "hi": -5.1,
+    "worse": 25.9,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc",
+    "median": -0.3,
+    "lo": -1.41,
+    "hi": 0.64,
+    "worse": 46.2,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg",
+    "median": -0.68,
+    "lo": -3.38,
+    "hi": 0.16,
+    "worse": 40.1,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg_msc",
+    "median": -2.78,
+    "lo": -6.28,
+    "hi": 0.0,
+    "worse": 37.3,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg_snv",
+    "median": -4.01,
+    "lo": -8.17,
+    "hi": -0.6,
+    "worse": 35.4,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_snv",
+    "median": -2.42,
+    "lo": -5.93,
+    "hi": 0.48,
+    "worse": 41.0,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_snv_avgpool",
+    "median": -10.85,
+    "lo": -18.97,
+    "hi": -4.22,
+    "worse": 28.8,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "crr_snv",
+    "median": 0.05,
+    "lo": -2.45,
+    "hi": 2.15,
+    "worse": 51.4,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "decimate",
+    "median": -3.43,
+    "lo": -7.71,
+    "hi": 1.29,
+    "worse": 42.0,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "emsc",
+    "median": -0.81,
+    "lo": -2.76,
+    "hi": 0.92,
+    "worse": 43.4,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "gcu",
+    "median": -0.61,
+    "lo": -9.99,
+    "hi": 2.24,
+    "worse": 46.2,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "gcu_lvse",
+    "median": -0.47,
+    "lo": -8.17,
+    "hi": 5.76,
+    "worse": 48.1,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "lvse",
+    "median": 3.38,
+    "lo": -3.35,
+    "hi": 10.27,
+    "worse": 55.2,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "msc",
+    "median": -1.2,
+    "lo": -3.37,
+    "hi": 0.47,
+    "worse": 40.1,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "prep_ensemble",
+    "median": 2.16,
+    "lo": 0.41,
+    "hi": 6.88,
+    "worse": 64.2,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "sg",
+    "median": -1.4,
+    "lo": -2.23,
+    "hi": -0.62,
+    "worse": 37.3,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "sg_d1_snv",
+    "median": -2.78,
+    "lo": -7.23,
+    "hi": 0.12,
+    "worse": 39.6,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "sg_d2_snv",
+    "median": 0.1,
+    "lo": -0.82,
+    "hi": 4.95,
+    "worse": 51.9,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "sg_rubberband_snv",
+    "median": -3.62,
+    "lo": -8.63,
+    "hi": -0.04,
+    "worse": 37.3,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "snv",
+    "median": -3.2,
+    "lo": -5.73,
+    "hi": -0.57,
+    "worse": 32.1,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "stdscale",
+    "median": 3.64,
+    "lo": -0.14,
+    "hi": 8.79,
+    "worse": 59.9,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "wavelet_bc_snv",
+    "median": -4.39,
+    "lo": -8.05,
+    "hi": -0.11,
+    "worse": 37.3,
+    "pairs": 212,
+    "family": "Deep learning"
+   },
+   {
+    "task": "regression",
+    "recipe": "airpls_snv",
+    "median": -6.64,
+    "lo": -13.17,
+    "hi": -2.01,
+    "worse": 26.4,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "all",
+    "median": -23.32,
+    "lo": -34.3,
+    "hi": -13.05,
+    "worse": 15.1,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "arpls_snv",
+    "median": -3.23,
+    "lo": -10.43,
+    "hi": -0.42,
+    "worse": 28.3,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "avgpool",
+    "median": 0.08,
+    "lo": 0.01,
+    "hi": 0.47,
+    "worse": 74.5,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc",
+    "median": -3.21,
+    "lo": -12.5,
+    "hi": -0.25,
+    "worse": 23.6,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg",
+    "median": -2.07,
+    "lo": -13.52,
+    "hi": -0.07,
+    "worse": 27.4,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg_msc",
+    "median": -3.84,
+    "lo": -13.22,
+    "hi": -0.55,
+    "worse": 27.4,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_sg_snv",
+    "median": -5.16,
+    "lo": -14.29,
+    "hi": -0.81,
+    "worse": 25.5,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_snv",
+    "median": -5.76,
+    "lo": -13.98,
+    "hi": -2.18,
+    "worse": 20.8,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "bc_snv_avgpool",
+    "median": -4.86,
+    "lo": -14.65,
+    "hi": -0.12,
+    "worse": 29.2,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "crr_snv",
+    "median": -0.37,
+    "lo": -2.79,
+    "hi": 2.15,
+    "worse": 44.3,
+    "pairs": 106,
+    "family": "Kernel methods"
+   },
+   {
+    "task": "regression",
+    "recipe": "decimate",
+    "median": 0.03,
+    "lo": 0.0,
+    "hi": 0.31,
+    "worse": 64.2,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "emsc",
-    "median": -0.04,
-    "lo": -2.91,
-    "hi": 5.33,
-    "worse": 49.5,
-    "pairs": 91,
+    "median": 0.21,
+    "lo": -1.2,
+    "hi": 4.4,
+    "worse": 53.8,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "gcu",
-    "median": -17.63,
-    "lo": -22.5,
-    "hi": -8.28,
-    "worse": 14.3,
-    "pairs": 91,
+    "median": -20.02,
+    "lo": -23.19,
+    "hi": -11.59,
+    "worse": 13.2,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "gcu_lvse",
-    "median": -15.76,
-    "lo": -21.52,
-    "hi": -5.8,
-    "worse": 16.5,
-    "pairs": 91,
+    "median": -18.57,
+    "lo": -21.69,
+    "hi": -9.07,
+    "worse": 15.1,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "lvse",
-    "median": -5.11,
-    "lo": -16.6,
-    "hi": 0.9,
-    "worse": 34.1,
-    "pairs": 91,
+    "median": -8.36,
+    "lo": -19.33,
+    "hi": -0.42,
+    "worse": 30.2,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "msc",
-    "median": -0.37,
-    "lo": -3.46,
-    "hi": 1.1,
-    "worse": 41.8,
-    "pairs": 91,
+    "median": -0.19,
+    "lo": -2.23,
+    "hi": 1.13,
+    "worse": 47.2,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "prep_ensemble",
-    "median": 1.01,
-    "lo": -0.51,
-    "hi": 6.97,
-    "worse": 63.7,
-    "pairs": 91,
+    "median": 0.86,
+    "lo": -0.36,
+    "hi": 4.24,
+    "worse": 65.1,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
@@ -1941,299 +1887,299 @@
     "recipe": "sg",
     "median": 0.01,
     "lo": 0.0,
-    "hi": 0.22,
-    "worse": 71.4,
-    "pairs": 91,
+    "hi": 0.2,
+    "worse": 67.9,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "sg_d1_snv",
-    "median": -10.24,
-    "lo": -24.35,
-    "hi": -3.18,
-    "worse": 23.1,
-    "pairs": 91,
+    "median": -6.88,
+    "lo": -18.5,
+    "hi": -2.43,
+    "worse": 25.5,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "sg_d2_snv",
-    "median": -8.51,
-    "lo": -18.14,
-    "hi": -0.27,
-    "worse": 27.5,
-    "pairs": 91,
+    "median": -5.54,
+    "lo": -12.56,
+    "hi": -0.09,
+    "worse": 31.1,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "sg_rubberband_snv",
-    "median": -4.94,
-    "lo": -16.72,
-    "hi": -0.53,
-    "worse": 26.4,
-    "pairs": 91,
+    "median": -4.1,
+    "lo": -14.39,
+    "hi": -0.19,
+    "worse": 31.1,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "snv",
-    "median": -0.63,
-    "lo": -4.24,
-    "hi": 0.39,
-    "worse": 35.2,
-    "pairs": 91,
+    "median": -0.34,
+    "lo": -2.97,
+    "hi": 0.65,
+    "worse": 41.5,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "stdscale",
-    "median": -4.0,
-    "lo": -14.89,
-    "hi": 1.08,
-    "worse": 38.5,
-    "pairs": 91,
+    "median": -4.96,
+    "lo": -17.88,
+    "hi": 0.2,
+    "worse": 34.9,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "wavelet_bc_snv",
-    "median": -7.32,
-    "lo": -22.13,
-    "hi": -2.8,
-    "worse": 20.9,
-    "pairs": 91,
+    "median": -5.6,
+    "lo": -12.78,
+    "hi": -2.49,
+    "worse": 21.7,
+    "pairs": 106,
     "family": "Kernel methods"
    },
    {
     "task": "regression",
     "recipe": "airpls_snv",
-    "median": 0.32,
-    "lo": -2.29,
-    "hi": 5.67,
-    "worse": 51.4,
-    "pairs": 364,
+    "median": 0.83,
+    "lo": -2.12,
+    "hi": 5.54,
+    "worse": 52.1,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "all",
-    "median": 2.34,
-    "lo": -4.26,
-    "hi": 6.82,
-    "worse": 55.2,
-    "pairs": 364,
+    "median": 2.76,
+    "lo": -2.71,
+    "hi": 6.53,
+    "worse": 55.7,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "arpls_snv",
-    "median": -0.17,
-    "lo": -2.55,
-    "hi": 6.15,
-    "worse": 49.5,
-    "pairs": 364,
+    "median": 0.42,
+    "lo": -2.27,
+    "hi": 6.0,
+    "worse": 50.2,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "avgpool",
-    "median": -1.65,
-    "lo": -3.67,
-    "hi": -0.52,
-    "worse": 36.8,
-    "pairs": 364,
+    "median": -1.39,
+    "lo": -2.64,
+    "hi": -0.42,
+    "worse": 39.2,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "bc",
-    "median": -0.34,
-    "lo": -2.47,
-    "hi": 2.68,
-    "worse": 48.1,
-    "pairs": 364,
+    "median": 0.09,
+    "lo": -1.63,
+    "hi": 3.52,
+    "worse": 50.0,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "bc_sg",
-    "median": -0.53,
-    "lo": -3.19,
-    "hi": 1.96,
-    "worse": 47.5,
-    "pairs": 364,
+    "median": -0.31,
+    "lo": -2.51,
+    "hi": 2.24,
+    "worse": 49.3,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "bc_sg_msc",
-    "median": -2.23,
-    "lo": -6.23,
-    "hi": 0.12,
-    "worse": 41.2,
-    "pairs": 364,
+    "median": -2.71,
+    "lo": -7.96,
+    "hi": 0.05,
+    "worse": 41.7,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "bc_sg_snv",
-    "median": -2.55,
-    "lo": -6.96,
-    "hi": 1.0,
-    "worse": 41.5,
-    "pairs": 364,
+    "median": -2.68,
+    "lo": -7.09,
+    "hi": 0.5,
+    "worse": 42.0,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "bc_snv",
-    "median": -2.32,
-    "lo": -5.16,
-    "hi": 2.13,
-    "worse": 43.1,
-    "pairs": 364,
+    "median": -2.46,
+    "lo": -5.36,
+    "hi": 1.66,
+    "worse": 43.4,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "bc_snv_avgpool",
-    "median": -3.04,
-    "lo": -8.15,
+    "median": -3.22,
+    "lo": -8.96,
     "hi": 0.59,
-    "worse": 42.9,
-    "pairs": 364,
+    "worse": 43.4,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "crr_snv",
-    "median": -1.18,
-    "lo": -5.08,
-    "hi": 1.09,
-    "worse": 44.2,
-    "pairs": 364,
+    "median": -0.96,
+    "lo": -4.66,
+    "hi": 1.86,
+    "worse": 46.2,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "decimate",
-    "median": 1.16,
-    "lo": -0.03,
-    "hi": 2.7,
-    "worse": 58.0,
-    "pairs": 364,
+    "median": 0.93,
+    "lo": -0.07,
+    "hi": 2.4,
+    "worse": 56.4,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "emsc",
-    "median": -4.25,
-    "lo": -8.58,
-    "hi": -1.03,
-    "worse": 34.6,
-    "pairs": 364,
+    "median": -5.12,
+    "lo": -10.8,
+    "hi": -1.9,
+    "worse": 33.5,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "gcu",
-    "median": 2.47,
-    "lo": -0.87,
-    "hi": 6.57,
+    "median": 2.72,
+    "lo": -0.72,
+    "hi": 6.9,
     "worse": 58.0,
-    "pairs": 364,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "gcu_lvse",
-    "median": -1.94,
-    "lo": -8.11,
-    "hi": -0.18,
-    "worse": 39.6,
-    "pairs": 364,
+    "median": -1.49,
+    "lo": -6.94,
+    "hi": -0.02,
+    "worse": 42.0,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "lvse",
-    "median": 0.18,
-    "lo": -6.07,
-    "hi": 5.05,
-    "worse": 50.5,
-    "pairs": 364,
+    "median": 0.58,
+    "lo": -5.35,
+    "hi": 5.22,
+    "worse": 51.2,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "msc",
-    "median": -5.39,
-    "lo": -8.7,
-    "hi": -3.18,
-    "worse": 28.8,
-    "pairs": 364,
+    "median": -5.81,
+    "lo": -9.25,
+    "hi": -3.12,
+    "worse": 30.2,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "prep_ensemble",
-    "median": -2.79,
-    "lo": -5.97,
-    "hi": -1.27,
-    "worse": 37.4,
-    "pairs": 364,
+    "median": -3.64,
+    "lo": -7.85,
+    "hi": -1.81,
+    "worse": 36.3,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "sg",
-    "median": -0.14,
-    "lo": -0.61,
-    "hi": 0.16,
-    "worse": 46.4,
-    "pairs": 364,
+    "median": -0.05,
+    "lo": -0.32,
+    "hi": 0.11,
+    "worse": 47.2,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "sg_d1_snv",
-    "median": -1.5,
-    "lo": -5.02,
-    "hi": 3.96,
-    "worse": 46.2,
-    "pairs": 364,
+    "median": -1.04,
+    "lo": -3.95,
+    "hi": 5.11,
+    "worse": 47.6,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "sg_d2_snv",
-    "median": 8.36,
-    "lo": 1.94,
-    "hi": 24.75,
-    "worse": 66.8,
-    "pairs": 364,
+    "median": 10.36,
+    "lo": 3.32,
+    "hi": 26.88,
+    "worse": 67.9,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "sg_rubberband_snv",
-    "median": -3.36,
-    "lo": -8.03,
-    "hi": 1.04,
-    "worse": 42.0,
-    "pairs": 364,
+    "median": -3.9,
+    "lo": -8.57,
+    "hi": 0.16,
+    "worse": 41.3,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "snv",
-    "median": -4.95,
-    "lo": -8.47,
+    "median": -5.4,
+    "lo": -9.18,
     "hi": -2.98,
-    "worse": 26.6,
-    "pairs": 364,
+    "worse": 28.3,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
@@ -2242,248 +2188,248 @@
     "median": 0.02,
     "lo": 0.0,
     "hi": 0.03,
-    "worse": 58.2,
-    "pairs": 364,
+    "worse": 58.3,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "wavelet_bc_snv",
-    "median": -2.25,
-    "lo": -7.11,
-    "hi": 1.61,
-    "worse": 43.1,
-    "pairs": 364,
+    "median": -2.51,
+    "lo": -8.14,
+    "hi": 1.6,
+    "worse": 43.4,
+    "pairs": 424,
     "family": "Tabular foundation"
    },
    {
     "task": "regression",
     "recipe": "airpls_snv",
-    "median": -19.15,
-    "lo": -27.63,
-    "hi": -13.81,
-    "worse": 8.8,
-    "pairs": 261,
+    "median": -17.49,
+    "lo": -23.4,
+    "hi": -11.35,
+    "worse": 12.7,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "all",
-    "median": -19.56,
-    "lo": -27.85,
-    "hi": -13.45,
-    "worse": 13.8,
-    "pairs": 261,
+    "median": -16.98,
+    "lo": -24.44,
+    "hi": -11.04,
+    "worse": 18.6,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "arpls_snv",
-    "median": -17.71,
-    "lo": -24.61,
-    "hi": -12.8,
-    "worse": 8.8,
-    "pairs": 261,
+    "median": -16.82,
+    "lo": -22.4,
+    "hi": -12.05,
+    "worse": 12.0,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "avgpool",
-    "median": -0.48,
-    "lo": -1.45,
-    "hi": 0.8,
-    "worse": 46.4,
-    "pairs": 261,
+    "median": -0.42,
+    "lo": -1.38,
+    "hi": 0.59,
+    "worse": 46.7,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "bc",
-    "median": -13.07,
-    "lo": -18.73,
-    "hi": -4.28,
-    "worse": 20.3,
-    "pairs": 261,
+    "median": -10.47,
+    "lo": -17.2,
+    "hi": -2.99,
+    "worse": 24.4,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "bc_sg",
-    "median": -15.55,
-    "lo": -23.32,
-    "hi": -4.33,
-    "worse": 20.3,
-    "pairs": 261,
+    "median": -11.91,
+    "lo": -21.52,
+    "hi": -3.72,
+    "worse": 24.4,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "bc_sg_msc",
-    "median": -23.87,
-    "lo": -32.15,
+    "median": -22.46,
+    "lo": -29.22,
     "hi": -17.4,
-    "worse": 7.3,
-    "pairs": 261,
+    "worse": 10.0,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "bc_sg_snv",
-    "median": -24.04,
-    "lo": -33.44,
-    "hi": -18.16,
-    "worse": 7.3,
-    "pairs": 261,
+    "median": -22.15,
+    "lo": -30.07,
+    "hi": -16.65,
+    "worse": 10.0,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "bc_snv",
-    "median": -22.74,
-    "lo": -30.62,
-    "hi": -16.46,
-    "worse": 7.3,
-    "pairs": 261,
+    "median": -21.17,
+    "lo": -27.75,
+    "hi": -15.05,
+    "worse": 10.0,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "bc_snv_avgpool",
-    "median": -23.23,
-    "lo": -32.15,
-    "hi": -16.73,
-    "worse": 8.0,
-    "pairs": 261,
+    "median": -22.02,
+    "lo": -29.41,
+    "hi": -16.23,
+    "worse": 10.3,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "crr_snv",
-    "median": -16.04,
-    "lo": -21.64,
-    "hi": -9.96,
-    "worse": 10.0,
-    "pairs": 261,
+    "median": -14.53,
+    "lo": -21.11,
+    "hi": -9.77,
+    "worse": 14.4,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "decimate",
-    "median": 0.63,
-    "lo": -0.17,
-    "hi": 2.67,
-    "worse": 57.9,
-    "pairs": 261,
+    "median": 0.33,
+    "lo": -0.21,
+    "hi": 1.79,
+    "worse": 55.7,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "emsc",
-    "median": -23.53,
-    "lo": -34.78,
-    "hi": -17.1,
-    "worse": 7.3,
-    "pairs": 261,
+    "median": -22.98,
+    "lo": -32.03,
+    "hi": -16.6,
+    "worse": 8.9,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "gcu",
-    "median": -19.54,
-    "lo": -26.55,
-    "hi": -10.52,
-    "worse": 14.2,
-    "pairs": 261,
+    "median": -18.26,
+    "lo": -24.37,
+    "hi": -10.74,
+    "worse": 16.2,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "gcu_lvse",
-    "median": -23.56,
-    "lo": -32.08,
-    "hi": -14.71,
-    "worse": 7.7,
-    "pairs": 261,
+    "median": -21.96,
+    "lo": -30.68,
+    "hi": -13.89,
+    "worse": 11.0,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "lvse",
-    "median": -16.21,
-    "lo": -25.98,
-    "hi": -6.46,
-    "worse": 19.5,
-    "pairs": 261,
+    "median": -14.98,
+    "lo": -24.0,
+    "hi": -6.34,
+    "worse": 21.6,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "msc",
-    "median": -22.08,
-    "lo": -27.21,
-    "hi": -15.37,
-    "worse": 3.4,
-    "pairs": 261,
+    "median": -20.84,
+    "lo": -26.33,
+    "hi": -15.16,
+    "worse": 6.2,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "prep_ensemble",
-    "median": -26.01,
-    "lo": -34.27,
-    "hi": -20.65,
-    "worse": 3.4,
-    "pairs": 261,
+    "median": -24.09,
+    "lo": -31.9,
+    "hi": -18.15,
+    "worse": 6.2,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "sg",
-    "median": -0.0,
-    "lo": -0.91,
-    "hi": 0.76,
-    "worse": 49.4,
-    "pairs": 261,
+    "median": 0.0,
+    "lo": -0.64,
+    "hi": 0.47,
+    "worse": 49.5,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "sg_d1_snv",
-    "median": -21.02,
-    "lo": -27.13,
-    "hi": -16.51,
-    "worse": 12.3,
-    "pairs": 261,
+    "median": -18.99,
+    "lo": -24.18,
+    "hi": -13.44,
+    "worse": 18.2,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "sg_d2_snv",
-    "median": -15.32,
-    "lo": -20.67,
-    "hi": -9.95,
-    "worse": 19.5,
-    "pairs": 261,
+    "median": -13.6,
+    "lo": -18.69,
+    "hi": -4.72,
+    "worse": 26.5,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "sg_rubberband_snv",
-    "median": -22.57,
-    "lo": -28.37,
-    "hi": -15.24,
-    "worse": 7.7,
-    "pairs": 261,
+    "median": -21.14,
+    "lo": -27.1,
+    "hi": -13.67,
+    "worse": 10.3,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "snv",
-    "median": -21.48,
-    "lo": -26.74,
-    "hi": -15.42,
-    "worse": 4.2,
-    "pairs": 261,
+    "median": -20.19,
+    "lo": -24.8,
+    "hi": -14.58,
+    "worse": 7.2,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
@@ -2492,18 +2438,18 @@
     "median": 0.0,
     "lo": 0.0,
     "hi": 0.0,
-    "worse": 33.0,
-    "pairs": 261,
+    "worse": 29.6,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
     "task": "regression",
     "recipe": "wavelet_bc_snv",
-    "median": -24.14,
-    "lo": -31.94,
-    "hi": -19.24,
-    "worse": 6.9,
-    "pairs": 261,
+    "median": -22.58,
+    "lo": -28.77,
+    "hi": -17.9,
+    "worse": 8.9,
+    "pairs": 291,
     "family": "Tree ensembles"
    },
    {
@@ -3761,227 +3707,227 @@
    {
     "task": "regression",
     "recipe": "airpls_snv",
-    "median": -5.82,
-    "lo": -9.99,
-    "hi": -2.39,
-    "worse": 33.9,
-    "pairs": 1262
+    "median": -5.58,
+    "lo": -8.98,
+    "hi": -1.91,
+    "worse": 35.7,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "all",
-    "median": -6.43,
-    "lo": -13.1,
-    "hi": -1.52,
-    "worse": 38.9,
-    "pairs": 1262
+    "median": -5.16,
+    "lo": -10.89,
+    "hi": -0.38,
+    "worse": 41.1,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "arpls_snv",
-    "median": -5.47,
-    "lo": -9.51,
-    "hi": -0.88,
-    "worse": 34.7,
-    "pairs": 1262
+    "median": -4.87,
+    "lo": -8.31,
+    "hi": -0.95,
+    "worse": 36.4,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "avgpool",
-    "median": -0.07,
-    "lo": -0.95,
-    "hi": 0.17,
-    "worse": 47.1,
-    "pairs": 1262
+    "median": -0.01,
+    "lo": -0.6,
+    "hi": 0.14,
+    "worse": 47.6,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "bc",
-    "median": -1.9,
-    "lo": -4.22,
-    "hi": -0.59,
-    "worse": 38.8,
-    "pairs": 1262
+    "median": -1.8,
+    "lo": -3.85,
+    "hi": -0.41,
+    "worse": 39.9,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "bc_sg",
-    "median": -2.07,
-    "lo": -5.93,
-    "hi": -0.7,
-    "worse": 38.0,
-    "pairs": 1262
+    "median": -1.9,
+    "lo": -5.18,
+    "hi": -0.59,
+    "worse": 39.5,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "bc_sg_msc",
-    "median": -8.35,
-    "lo": -11.93,
-    "hi": -3.45,
-    "worse": 30.8,
-    "pairs": 1262
+    "median": -8.43,
+    "lo": -11.85,
+    "hi": -4.23,
+    "worse": 31.9,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "bc_sg_snv",
-    "median": -9.88,
-    "lo": -14.44,
-    "hi": -6.32,
-    "worse": 28.2,
-    "pairs": 1262
+    "median": -9.72,
+    "lo": -14.14,
+    "hi": -5.94,
+    "worse": 29.7,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "bc_snv",
-    "median": -7.79,
-    "lo": -12.57,
-    "hi": -4.36,
-    "worse": 30.2,
-    "pairs": 1262
+    "median": -7.98,
+    "lo": -12.43,
+    "hi": -4.38,
+    "worse": 31.1,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "bc_snv_avgpool",
-    "median": -10.8,
-    "lo": -15.83,
-    "hi": -6.46,
-    "worse": 29.5,
-    "pairs": 1262
+    "median": -10.77,
+    "lo": -15.76,
+    "hi": -6.36,
+    "worse": 30.5,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "crr_snv",
-    "median": -3.93,
-    "lo": -7.92,
-    "hi": -0.47,
-    "worse": 37.4,
-    "pairs": 1262
+    "median": -3.0,
+    "lo": -7.06,
+    "hi": 0.05,
+    "worse": 40.8,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "decimate",
-    "median": 0.3,
+    "median": 0.1,
     "lo": -0.01,
-    "hi": 1.77,
-    "worse": 57.0,
-    "pairs": 1262
+    "hi": 1.08,
+    "worse": 54.2,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "emsc",
-    "median": -7.25,
-    "lo": -10.43,
-    "hi": -3.39,
-    "worse": 29.9,
-    "pairs": 1262
+    "median": -7.81,
+    "lo": -10.96,
+    "hi": -4.28,
+    "worse": 30.1,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "gcu",
-    "median": -3.45,
-    "lo": -8.21,
-    "hi": -0.82,
-    "worse": 41.4,
-    "pairs": 1262
+    "median": -3.52,
+    "lo": -8.32,
+    "hi": -0.87,
+    "worse": 41.8,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "gcu_lvse",
-    "median": -5.48,
-    "lo": -10.95,
-    "hi": -2.11,
-    "worse": 36.6,
-    "pairs": 1262
+    "median": -5.6,
+    "lo": -11.0,
+    "hi": -2.24,
+    "worse": 37.1,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "lvse",
-    "median": -0.28,
-    "lo": -5.21,
-    "hi": 2.93,
-    "worse": 48.5,
-    "pairs": 1262
+    "median": -0.35,
+    "lo": -5.09,
+    "hi": 2.73,
+    "worse": 48.0,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "msc",
-    "median": -7.7,
-    "lo": -10.51,
-    "hi": -4.98,
-    "worse": 27.3,
-    "pairs": 1262
+    "median": -7.56,
+    "lo": -10.29,
+    "hi": -4.38,
+    "worse": 28.6,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "prep_ensemble",
-    "median": -4.57,
-    "lo": -7.22,
-    "hi": -2.57,
-    "worse": 33.5,
-    "pairs": 1262
+    "median": -4.67,
+    "lo": -7.19,
+    "hi": -2.75,
+    "worse": 32.8,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "sg",
     "median": 0.0,
-    "lo": -0.11,
-    "hi": 0.16,
-    "worse": 50.2,
-    "pairs": 1262
+    "lo": -0.03,
+    "hi": 0.06,
+    "worse": 50.3,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "sg_d1_snv",
-    "median": -7.46,
-    "lo": -11.69,
-    "hi": -2.82,
-    "worse": 33.2,
-    "pairs": 1262
+    "median": -6.37,
+    "lo": -10.38,
+    "hi": -2.01,
+    "worse": 36.0,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "sg_d2_snv",
-    "median": -0.95,
-    "lo": -4.13,
-    "hi": 5.11,
-    "worse": 46.9,
-    "pairs": 1262
+    "median": 0.02,
+    "lo": -2.82,
+    "hi": 8.79,
+    "worse": 50.2,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "sg_rubberband_snv",
-    "median": -8.38,
-    "lo": -12.72,
-    "hi": -4.69,
-    "worse": 29.1,
-    "pairs": 1262
+    "median": -8.44,
+    "lo": -13.22,
+    "hi": -5.22,
+    "worse": 30.0,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "snv",
-    "median": -7.93,
-    "lo": -11.34,
-    "hi": -5.44,
-    "worse": 23.5,
-    "pairs": 1262
+    "median": -7.92,
+    "lo": -11.67,
+    "hi": -5.36,
+    "worse": 25.4,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "stdscale",
-    "median": 0.01,
+    "median": 0.0,
     "lo": 0.0,
-    "hi": 0.03,
-    "worse": 52.5,
-    "pairs": 1262
+    "hi": 0.02,
+    "worse": 51.3,
+    "pairs": 1457
    },
    {
     "task": "regression",
     "recipe": "wavelet_bc_snv",
-    "median": -9.59,
-    "lo": -14.46,
-    "hi": -5.67,
-    "worse": 29.2,
-    "pairs": 1262
+    "median": -9.6,
+    "lo": -14.05,
+    "hi": -6.12,
+    "worse": 30.1,
+    "pairs": 1457
    },
    {
     "task": "classification",
@@ -4210,394 +4156,56 @@
    }
   ],
   "time": {
-   "airpls_snv": 2.03,
-   "all": 3.43,
-   "arpls_snv": 3.66,
-   "avgpool": 0.84,
-   "bc": 3.34,
-   "bc_sg": 2.71,
-   "bc_sg_msc": 3.11,
-   "bc_sg_snv": 2.96,
-   "bc_snv": 2.81,
+   "airpls_snv": 1.9,
+   "all": 3.15,
+   "arpls_snv": 3.44,
+   "avgpool": 0.83,
+   "bc": 3.17,
+   "bc_sg": 2.6,
+   "bc_sg_msc": 2.91,
+   "bc_sg_snv": 2.68,
+   "bc_snv": 2.62,
    "bc_snv_avgpool": 1.1,
-   "crr_snv": 1.42,
-   "decimate": 0.83,
-   "emsc": 1.29,
-   "gcu": 1.3,
-   "gcu_lvse": 1.42,
+   "crr_snv": 1.41,
+   "decimate": 0.82,
+   "emsc": 1.25,
+   "gcu": 1.27,
+   "gcu_lvse": 1.35,
    "lvse": 0.68,
-   "msc": 1.18,
-   "prep_ensemble": 4.33,
-   "sg": 1.09,
-   "sg_d1_snv": 1.07,
-   "sg_d2_snv": 1.07,
-   "sg_rubberband_snv": 1.84,
-   "snv": 1.08,
-   "stdscale": 1.04,
-   "wavelet_bc_snv": 2.86
+   "msc": 1.14,
+   "prep_ensemble": 4.11,
+   "sg": 1.07,
+   "sg_d1_snv": 1.05,
+   "sg_d2_snv": 1.06,
+   "sg_rubberband_snv": 1.77,
+   "snv": 1.06,
+   "stdscale": 1.03,
+   "wavelet_bc_snv": 2.72
   }
  },
- "fig2": {
-  "regression": {
-   "cd": 3.2372,
-   "n_blocks": 151,
-   "ranks": [
-    {
-     "recipe": "bc_snv_avgpool",
-     "rank": 9.6755,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "snv",
-     "rank": 10.0894,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "bc_sg_snv",
-     "rank": 10.0927,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "gcu_lvse",
-     "rank": 10.5629,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "wavelet_bc_snv",
-     "rank": 10.7583,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "sg_rubberband_snv",
-     "rank": 11.5563,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "msc",
-     "rank": 11.6821,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "prep_ensemble",
-     "rank": 11.7219,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "bc_snv",
-     "rank": 11.8742,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "bc_sg_msc",
-     "rank": 11.9305,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "emsc",
-     "rank": 12.3576,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "lvse",
-     "rank": 13.0099,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "gcu",
-     "rank": 13.8411,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "avgpool",
-     "rank": 13.8709,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "sg_d1_snv",
-     "rank": 14.0099,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "bc_sg",
-     "rank": 14.3245,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "crr_snv",
-     "rank": 14.5397,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "all",
-     "rank": 14.7119,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "sg",
-     "rank": 15.1722,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "none",
-     "rank": 15.5596,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "airpls_snv",
-     "rank": 15.6556,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "bc",
-     "rank": 15.9404,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "stdscale",
-     "rank": 16.1093,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "arpls_snv",
-     "rank": 16.1556,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "decimate",
-     "rank": 16.6921,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "sg_d2_snv",
-     "rank": 19.106,
-     "vs_none": "worse"
-    }
-   ],
-   "cliques": [
-    [
-     0,
-     10
-    ],
-    [
-     1,
-     11
-    ],
-    [
-     4,
-     13
-    ],
-    [
-     5,
-     17
-    ],
-    [
-     10,
-     19
-    ],
-    [
-     11,
-     23
-    ],
-    [
-     12,
-     24
-    ],
-    [
-     21,
-     25
-    ]
-   ]
-  },
-  "classification": {
-   "cd": 3.0968,
-   "n_blocks": 165,
-   "ranks": [
-    {
-     "recipe": "sg_rubberband_snv",
-     "rank": 10.2788,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "bc_snv_avgpool",
-     "rank": 10.8818,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "airpls_snv",
-     "rank": 10.9303,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "snv",
-     "rank": 10.9758,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "wavelet_bc_snv",
-     "rank": 11.1333,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "bc_sg_snv",
-     "rank": 11.2879,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "sg_d1_snv",
-     "rank": 11.3939,
-     "vs_none": "better"
-    },
-    {
-     "recipe": "gcu_lvse",
-     "rank": 12.0242,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "bc_snv",
-     "rank": 12.0424,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "crr_snv",
-     "rank": 12.7545,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "prep_ensemble",
-     "rank": 13.4727,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "bc",
-     "rank": 13.4848,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "bc_sg",
-     "rank": 13.697,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "lvse",
-     "rank": 13.7636,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "arpls_snv",
-     "rank": 14.1848,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "all",
-     "rank": 14.2848,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "avgpool",
-     "rank": 14.3061,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "sg",
-     "rank": 14.7818,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "none",
-     "rank": 15.0545,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "emsc",
-     "rank": 15.2455,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "msc",
-     "rank": 15.2697,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "bc_sg_msc",
-     "rank": 15.7121,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "sg_d2_snv",
-     "rank": 15.8273,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "stdscale",
-     "rank": 15.9394,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "decimate",
-     "rank": 16.1091,
-     "vs_none": "not_separated"
-    },
-    {
-     "recipe": "gcu",
-     "rank": 16.1636,
-     "vs_none": "not_separated"
-    }
-   ],
-   "cliques": [
-    [
-     0,
-     9
-    ],
-    [
-     1,
-     13
-    ],
-    [
-     4,
-     14
-    ],
-    [
-     5,
-     16
-    ],
-    [
-     7,
-     18
-    ],
-    [
-     9,
-     22
-    ],
-    [
-     10,
-     25
-    ]
-   ]
-  }
- },
- "fig3": [
+ "variance": [
   {
    "label": "Regression, all models",
    "task": "regression",
    "n_models": 14,
-   "n_targets": 91,
+   "n_targets": 106,
    "shares": {
-    "model": 68.89,
-    "recipe": 10.02,
-    "interaction": 14.18,
-    "noise": 2.84
+    "model": 70.28,
+    "recipe": 8.48,
+    "interaction": 14.08,
+    "noise": 2.95
    }
   },
   {
    "label": "Regression, TFMs",
    "task": "regression",
    "n_models": 4,
-   "n_targets": 91,
+   "n_targets": 106,
    "shares": {
-    "model": 26.54,
-    "recipe": 46.58,
-    "interaction": 9.4,
-    "noise": 8.03
+    "model": 29.72,
+    "recipe": 46.01,
+    "interaction": 8.85,
+    "noise": 8.29
    }
   },
   {
@@ -4625,89 +4233,89 @@
    }
   }
  ],
- "fig4": {
+ "model_gap": {
   "global_recipe": "bc_snv_avgpool",
   "rows": [
    {
     "model": "Kumo",
     "family": "Tabular foundation",
-    "none": 19.0,
-    "global": 19.0,
-    "cv": 12.7,
-    "oracle": 2.0,
-    "targets": 91
+    "none": 24.0,
+    "global": 21.4,
+    "cv": 18.2,
+    "oracle": 1.5,
+    "targets": 106
    },
    {
     "model": "RamanPFN",
     "family": "Tabular foundation",
-    "none": 26.5,
-    "global": 34.4,
-    "cv": 21.5,
-    "oracle": 11.5,
-    "targets": 91
+    "none": 36.6,
+    "global": 42.9,
+    "cv": 31.1,
+    "oracle": 14.7,
+    "targets": 106
    },
    {
     "model": "TabPFN-3.5",
     "family": "Tabular foundation",
-    "none": 33.9,
-    "global": 22.8,
-    "cv": 22.6,
-    "oracle": 4.9,
-    "targets": 91
+    "none": 40.0,
+    "global": 27.8,
+    "cv": 26.6,
+    "oracle": 6.2,
+    "targets": 106
    },
    {
     "model": "TabICLv2",
     "family": "Tabular foundation",
-    "none": 61.8,
-    "global": 28.4,
-    "cv": 27.4,
-    "oracle": 9.8,
-    "targets": 91
+    "none": 69.0,
+    "global": 35.9,
+    "cv": 36.1,
+    "oracle": 13.7,
+    "targets": 106
    },
    {
     "model": "ReZeroNet",
     "family": "Deep learning",
-    "none": 75.3,
-    "global": 49.7,
-    "cv": 42.0,
-    "oracle": 30.7,
-    "targets": 91
-   },
-   {
-    "model": "DeepCNN",
-    "family": "Deep learning",
-    "none": 95.5,
-    "global": 56.7,
-    "cv": 55.3,
-    "oracle": 37.2,
-    "targets": 91
+    "none": 85.4,
+    "global": 55.5,
+    "cv": 56.0,
+    "oracle": 32.6,
+    "targets": 106
    },
    {
     "model": "PLS",
     "family": "Chemometric",
-    "none": 99.9,
-    "global": 85.9,
-    "cv": 52.5,
-    "oracle": 39.2,
-    "targets": 91
+    "none": 111.5,
+    "global": 119.5,
+    "cv": 62.7,
+    "oracle": 49.0,
+    "targets": 106
+   },
+   {
+    "model": "DeepCNN",
+    "family": "Deep learning",
+    "none": 118.7,
+    "global": 66.7,
+    "cv": 73.3,
+    "oracle": 43.1,
+    "targets": 106
    },
    {
     "model": "PCR",
     "family": "Chemometric",
-    "none": 104.6,
-    "global": 85.4,
-    "cv": 58.6,
-    "oracle": 46.2,
-    "targets": 91
+    "none": 119.3,
+    "global": 116.4,
+    "cv": 73.9,
+    "oracle": 56.1,
+    "targets": 106
    },
    {
     "model": "Ridge",
     "family": "Chemometric",
-    "none": 108.5,
-    "global": 106.7,
-    "cv": 56.8,
-    "oracle": 44.4,
-    "targets": 91
+    "none": 135.8,
+    "global": 121.5,
+    "cv": 70.8,
+    "oracle": 48.7,
+    "targets": 106
    },
    {
     "model": "GBM",
@@ -4719,340 +4327,44 @@
     "targets": 79
    },
    {
-    "model": "XGB",
-    "family": "Tree ensembles",
-    "none": 162.6,
-    "global": 86.0,
-    "cv": 75.0,
-    "oracle": 52.2,
-    "targets": 91
-   },
-   {
     "model": "RF",
     "family": "Tree ensembles",
-    "none": 173.3,
-    "global": 86.1,
-    "cv": 63.4,
-    "oracle": 51.3,
-    "targets": 91
+    "none": 186.4,
+    "global": 102.7,
+    "cv": 79.0,
+    "oracle": 66.5,
+    "targets": 106
+   },
+   {
+    "model": "XGB",
+    "family": "Tree ensembles",
+    "none": 201.0,
+    "global": 101.6,
+    "cv": 93.7,
+    "oracle": 67.0,
+    "targets": 106
    },
    {
     "model": "kNN",
     "family": "Chemometric",
-    "none": 236.5,
-    "global": 139.7,
-    "cv": 116.3,
-    "oracle": 100.1,
-    "targets": 91
+    "none": 261.6,
+    "global": 171.6,
+    "cv": 126.1,
+    "oracle": 118.2,
+    "targets": 106
    },
    {
     "model": "SVM",
     "family": "Kernel methods",
-    "none": 249.4,
-    "global": 168.1,
-    "cv": 105.5,
-    "oracle": 93.0,
-    "targets": 91
+    "none": 264.0,
+    "global": 207.4,
+    "cv": 115.1,
+    "oracle": 108.2,
+    "targets": 106
    }
   ]
  },
- "fig5": {
-  "regression": [
-   {
-    "model": "RamanPFN",
-    "family": "Tabular foundation",
-    "recipe": "msc",
-    "ins": -0.71,
-    "held": 0.98,
-    "lo": -2.74,
-    "hi": 3.3,
-    "stable": false
-   },
-   {
-    "model": "Kumo",
-    "family": "Tabular foundation",
-    "recipe": "snv",
-    "ins": -4.16,
-    "held": -2.59,
-    "lo": -6.55,
-    "hi": 1.57,
-    "stable": false
-   },
-   {
-    "model": "TabPFN-3.5",
-    "family": "Tabular foundation",
-    "recipe": "prep_ensemble",
-    "ins": -7.45,
-    "held": -5.23,
-    "lo": -10.4,
-    "hi": -1.64,
-    "stable": true
-   },
-   {
-    "model": "PCR",
-    "family": "Chemometric",
-    "recipe": "bc_sg_snv",
-    "ins": -8.95,
-    "held": -4.94,
-    "lo": -11.47,
-    "hi": 4.49,
-    "stable": false
-   },
-   {
-    "model": "Ridge",
-    "family": "Chemometric",
-    "recipe": "wavelet_bc_snv",
-    "ins": -9.6,
-    "held": -1.67,
-    "lo": -21.46,
-    "hi": 12.09,
-    "stable": false
-   },
-   {
-    "model": "PLS",
-    "family": "Chemometric",
-    "recipe": "bc_sg_snv",
-    "ins": -10.13,
-    "held": -6.68,
-    "lo": -13.39,
-    "hi": 3.81,
-    "stable": false
-   },
-   {
-    "model": "ReZeroNet",
-    "family": "Deep learning",
-    "recipe": "bc_snv_avgpool",
-    "ins": -10.75,
-    "held": -6.62,
-    "lo": -11.0,
-    "hi": -0.81,
-    "stable": true
-   },
-   {
-    "model": "DeepCNN",
-    "family": "Deep learning",
-    "recipe": "bc_snv_avgpool",
-    "ins": -12.35,
-    "held": -8.12,
-    "lo": -16.54,
-    "hi": -0.41,
-    "stable": true
-   },
-   {
-    "model": "TabICLv2",
-    "family": "Tabular foundation",
-    "recipe": "emsc",
-    "ins": -12.96,
-    "held": -10.58,
-    "lo": -18.78,
-    "hi": -3.46,
-    "stable": true
-   },
-   {
-    "model": "kNN",
-    "family": "Chemometric",
-    "recipe": "bc_sg_snv",
-    "ins": -18.27,
-    "held": -15.94,
-    "lo": -21.33,
-    "hi": -7.64,
-    "stable": true
-   },
-   {
-    "model": "SVM",
-    "family": "Kernel methods",
-    "recipe": "all",
-    "ins": -23.48,
-    "held": -16.37,
-    "lo": -34.4,
-    "hi": -3.25,
-    "stable": true
-   },
-   {
-    "model": "XGB",
-    "family": "Tree ensembles",
-    "recipe": "prep_ensemble",
-    "ins": -25.31,
-    "held": -21.92,
-    "lo": -27.36,
-    "hi": -12.78,
-    "stable": true
-   },
-   {
-    "model": "RF",
-    "family": "Tree ensembles",
-    "recipe": "prep_ensemble",
-    "ins": -26.26,
-    "held": -21.75,
-    "lo": -31.83,
-    "hi": -14.96,
-    "stable": true
-   },
-   {
-    "model": "GBM",
-    "family": "Tree ensembles",
-    "recipe": "prep_ensemble",
-    "ins": -26.87,
-    "held": -20.92,
-    "lo": -31.28,
-    "hi": -16.87,
-    "stable": true
-   }
-  ],
-  "classification": [
-   {
-    "model": "Kumo",
-    "family": "Tabular foundation",
-    "recipe": "gcu_lvse",
-    "ins": 0.07,
-    "held": -0.13,
-    "lo": -1.35,
-    "hi": 0.68,
-    "stable": false
-   },
-   {
-    "model": "ReZeroNet",
-    "family": "Deep learning",
-    "recipe": "bc_snv_avgpool",
-    "ins": 0.17,
-    "held": -0.44,
-    "lo": -2.4,
-    "hi": 0.85,
-    "stable": false
-   },
-   {
-    "model": "RamanPFN",
-    "family": "Tabular foundation",
-    "recipe": "sg_rubberband_snv",
-    "ins": 0.4,
-    "held": -0.24,
-    "lo": -1.7,
-    "hi": 0.56,
-    "stable": false
-   },
-   {
-    "model": "DeepCNN",
-    "family": "Deep learning",
-    "recipe": "bc_sg_snv",
-    "ins": 0.51,
-    "held": -0.35,
-    "lo": -2.06,
-    "hi": 1.44,
-    "stable": false
-   },
-   {
-    "model": "TabPFN-3.5",
-    "family": "Tabular foundation",
-    "recipe": "gcu_lvse",
-    "ins": 1.53,
-    "held": 0.92,
-    "lo": -0.6,
-    "hi": 5.56,
-    "stable": false
-   },
-   {
-    "model": "PCR",
-    "family": "Chemometric",
-    "recipe": "all",
-    "ins": 1.83,
-    "held": 0.21,
-    "lo": -2.48,
-    "hi": 7.94,
-    "stable": false
-   },
-   {
-    "model": "PLS",
-    "family": "Chemometric",
-    "recipe": "sg_rubberband_snv",
-    "ins": 1.92,
-    "held": 1.31,
-    "lo": -1.1,
-    "hi": 7.64,
-    "stable": false
-   },
-   {
-    "model": "TabICLv2",
-    "family": "Tabular foundation",
-    "recipe": "bc_snv",
-    "ins": 2.14,
-    "held": 1.6,
-    "lo": -0.36,
-    "hi": 3.89,
-    "stable": false
-   },
-   {
-    "model": "PCA-LDA",
-    "family": "Chemometric",
-    "recipe": "sg_rubberband_snv",
-    "ins": 2.35,
-    "held": 1.99,
-    "lo": -2.56,
-    "hi": 6.52,
-    "stable": false
-   },
-   {
-    "model": "Ridge",
-    "family": "Chemometric",
-    "recipe": "snv",
-    "ins": 5.77,
-    "held": 3.26,
-    "lo": 0.42,
-    "hi": 9.88,
-    "stable": true
-   },
-   {
-    "model": "XGB",
-    "family": "Tree ensembles",
-    "recipe": "all",
-    "ins": 9.69,
-    "held": 7.22,
-    "lo": -0.09,
-    "hi": 13.33,
-    "stable": false
-   },
-   {
-    "model": "GBM",
-    "family": "Tree ensembles",
-    "recipe": "prep_ensemble",
-    "ins": 10.07,
-    "held": 7.22,
-    "lo": 0.24,
-    "hi": 13.41,
-    "stable": true
-   },
-   {
-    "model": "RF",
-    "family": "Tree ensembles",
-    "recipe": "wavelet_bc_snv",
-    "ins": 10.35,
-    "held": 7.27,
-    "lo": 0.31,
-    "hi": 12.31,
-    "stable": true
-   },
-   {
-    "model": "kNN",
-    "family": "Chemometric",
-    "recipe": "wavelet_bc_snv",
-    "ins": 11.18,
-    "held": 4.62,
-    "lo": -0.29,
-    "hi": 14.05,
-    "stable": false
-   },
-   {
-    "model": "SVM",
-    "family": "Kernel methods",
-    "recipe": "all",
-    "ins": 14.1,
-    "held": 10.96,
-    "lo": 0.68,
-    "hi": 24.25,
-    "stable": true
-   }
-  ]
- },
- "fig6": {
+ "by_size": {
   "groups": [
    {
     "n_lo": 0,
@@ -5060,7 +4372,7 @@
     "n": 15,
     "median": {
      "global": -10.16,
-     "family": -13.53,
+     "family": -12.09,
      "nested": -25.28
     },
     "worse": {
@@ -5075,7 +4387,7 @@
     "n": 13,
     "median": {
      "global": 7.33,
-     "family": -2.47,
+     "family": -2.27,
      "nested": -9.51
     },
     "worse": {
@@ -5090,7 +4402,7 @@
     "n": 28,
     "median": {
      "global": -8.22,
-     "family": -11.83,
+     "family": -9.65,
      "nested": -13.68
     },
     "worse": {
@@ -5105,7 +4417,7 @@
     "n": 29,
     "median": {
      "global": -17.3,
-     "family": -16.74,
+     "family": -14.48,
      "nested": -20.55
     },
     "worse": {
@@ -5120,7 +4432,7 @@
     "n": 21,
     "median": {
      "global": -8.33,
-     "family": -9.14,
+     "family": -8.07,
      "nested": -16.07
     },
     "worse": {
@@ -5134,7 +4446,7 @@
    {
     "g": 0,
     "key": "acetic_acid_species__0",
-    "dataset": "acid_titrations",
+    "dataset": "acetic_acid_species",
     "global": -70.57,
     "family": -51.55,
     "nested": -39.54
@@ -5142,74 +4454,10 @@
    {
     "g": 0,
     "key": "acetic_acid_species__1",
-    "dataset": "acid_titrations",
+    "dataset": "acetic_acid_species",
     "global": -64.91,
     "family": -42.46,
     "nested": -37.88
-   },
-   {
-    "g": 0,
-    "key": "citric_acid_species__1",
-    "dataset": "acid_titrations",
-    "global": -15.4,
-    "family": -37.2,
-    "nested": -25.28
-   },
-   {
-    "g": 0,
-    "key": "formic_acid_species__0",
-    "dataset": "acid_titrations",
-    "global": 96.8,
-    "family": 3.44,
-    "nested": 5.16
-   },
-   {
-    "g": 0,
-    "key": "formic_acid_species__1",
-    "dataset": "acid_titrations",
-    "global": -49.57,
-    "family": 0.2,
-    "nested": -31.98
-   },
-   {
-    "g": 0,
-    "key": "formic_acid_species__2",
-    "dataset": "acid_titrations",
-    "global": 52.07,
-    "family": -1.45,
-    "nested": -6.14
-   },
-   {
-    "g": 0,
-    "key": "itaconic_acid_species__0",
-    "dataset": "acid_titrations",
-    "global": -36.14,
-    "family": -50.01,
-    "nested": -40.74
-   },
-   {
-    "g": 0,
-    "key": "itaconic_acid_species__1",
-    "dataset": "acid_titrations",
-    "global": -7.2,
-    "family": -24.62,
-    "nested": -25.68
-   },
-   {
-    "g": 0,
-    "key": "levulinic_acid_species__0",
-    "dataset": "acid_titrations",
-    "global": -6.16,
-    "family": -16.88,
-    "nested": -34.72
-   },
-   {
-    "g": 0,
-    "key": "levulinic_acid_species__1",
-    "dataset": "acid_titrations",
-    "global": -35.27,
-    "family": -44.54,
-    "nested": -53.11
    },
    {
     "g": 0,
@@ -5221,19 +4469,83 @@
    },
    {
     "g": 0,
+    "key": "citric_acid_species__1",
+    "dataset": "citric_acid_species",
+    "global": -15.4,
+    "family": -41.87,
+    "nested": -25.28
+   },
+   {
+    "g": 0,
+    "key": "formic_acid_species__0",
+    "dataset": "formic_acid_species",
+    "global": 96.8,
+    "family": 3.44,
+    "nested": 5.16
+   },
+   {
+    "g": 0,
+    "key": "formic_acid_species__1",
+    "dataset": "formic_acid_species",
+    "global": -49.57,
+    "family": 0.2,
+    "nested": -31.98
+   },
+   {
+    "g": 0,
+    "key": "formic_acid_species__2",
+    "dataset": "formic_acid_species",
+    "global": 52.07,
+    "family": -1.45,
+    "nested": -6.14
+   },
+   {
+    "g": 0,
     "key": "fuel_benchtop__1",
-    "dataset": "fuel",
+    "dataset": "fuel_benchtop",
     "global": 4.82,
-    "family": 5.49,
+    "family": 1.56,
     "nested": 11.16
    },
    {
     "g": 0,
     "key": "fuel_handheld__1",
-    "dataset": "fuel",
+    "dataset": "fuel_handheld",
     "global": -17.7,
     "family": -13.53,
     "nested": -19.94
+   },
+   {
+    "g": 0,
+    "key": "itaconic_acid_species__0",
+    "dataset": "itaconic_acid_species",
+    "global": -36.14,
+    "family": -50.01,
+    "nested": -40.74
+   },
+   {
+    "g": 0,
+    "key": "itaconic_acid_species__1",
+    "dataset": "itaconic_acid_species",
+    "global": -7.2,
+    "family": -24.62,
+    "nested": -25.68
+   },
+   {
+    "g": 0,
+    "key": "levulinic_acid_species__0",
+    "dataset": "levulinic_acid_species",
+    "global": -6.16,
+    "family": -12.09,
+    "nested": -34.72
+   },
+   {
+    "g": 0,
+    "key": "levulinic_acid_species__1",
+    "dataset": "levulinic_acid_species",
+    "global": -35.27,
+    "family": -33.22,
+    "nested": -53.11
    },
    {
     "g": 0,
@@ -5264,7 +4576,7 @@
     "key": "ralstonia_fermentations__0",
     "dataset": "ralstonia_fermentations",
     "global": 24.25,
-    "family": 24.25,
+    "family": 2.81,
     "nested": -6.09
    },
    {
@@ -5272,7 +4584,7 @@
     "key": "ralstonia_fermentations__1",
     "dataset": "ralstonia_fermentations",
     "global": -13.69,
-    "family": -13.69,
+    "family": -12.36,
     "nested": -24.98
    },
    {
@@ -5280,7 +4592,7 @@
     "key": "ralstonia_fermentations__2",
     "dataset": "ralstonia_fermentations",
     "global": 38.04,
-    "family": 12.2,
+    "family": 1.38,
     "nested": -19.56
    },
    {
@@ -5304,7 +4616,7 @@
     "key": "ralstonia_fermentations__5",
     "dataset": "ralstonia_fermentations",
     "global": -14.96,
-    "family": -10.23,
+    "family": -9.91,
     "nested": -11.97
    },
    {
@@ -5328,7 +4640,7 @@
     "key": "yeast_fermentation__0",
     "dataset": "yeast_fermentation",
     "global": 7.33,
-    "family": 9.8,
+    "family": 6.89,
     "nested": -3.1
    },
    {
@@ -5336,7 +4648,7 @@
     "key": "yeast_fermentation__1",
     "dataset": "yeast_fermentation",
     "global": 17.07,
-    "family": 14.49,
+    "family": 13.34,
     "nested": 3.98
    },
    {
@@ -5344,7 +4656,7 @@
     "key": "yeast_fermentation__2",
     "dataset": "yeast_fermentation",
     "global": -1.06,
-    "family": -2.64,
+    "family": -2.27,
     "nested": -9.51
    },
    {
@@ -5368,7 +4680,7 @@
     "key": "bioprocess_analytes_kaiser__1",
     "dataset": "bioprocess_analytes_kaiser",
     "global": -11.74,
-    "family": -17.32,
+    "family": -7.15,
     "nested": -20.51
    },
    {
@@ -5376,7 +4688,7 @@
     "key": "bioprocess_analytes_kaiser__2",
     "dataset": "bioprocess_analytes_kaiser",
     "global": -13.76,
-    "family": -13.76,
+    "family": -11.58,
     "nested": -20.52
    },
    {
@@ -5384,7 +4696,7 @@
     "key": "bioprocess_analytes_timegate__0",
     "dataset": "bioprocess_analytes_timegate",
     "global": -41.8,
-    "family": -37.38,
+    "family": -35.39,
     "nested": -42.68
    },
    {
@@ -5392,7 +4704,7 @@
     "key": "bioprocess_analytes_timegate__1",
     "dataset": "bioprocess_analytes_timegate",
     "global": -29.91,
-    "family": -37.14,
+    "family": -9.59,
     "nested": -43.7
    },
    {
@@ -5400,7 +4712,7 @@
     "key": "bioprocess_analytes_timegate__2",
     "dataset": "bioprocess_analytes_timegate",
     "global": -47.88,
-    "family": -47.47,
+    "family": -40.82,
     "nested": -55.59
    },
    {
@@ -5408,7 +4720,7 @@
     "key": "fuel_benchtop__0",
     "dataset": "fuel_benchtop",
     "global": -9.92,
-    "family": -14.19,
+    "family": -16.57,
     "nested": -15.64
    },
    {
@@ -5416,7 +4728,7 @@
     "key": "fuel_benchtop__10",
     "dataset": "fuel_benchtop",
     "global": -5.95,
-    "family": -7.98,
+    "family": -8.02,
     "nested": -5.16
    },
    {
@@ -5424,7 +4736,7 @@
     "key": "fuel_benchtop__11",
     "dataset": "fuel_benchtop",
     "global": 10.97,
-    "family": -9.95,
+    "family": -9.38,
     "nested": -17.9
    },
    {
@@ -5432,7 +4744,7 @@
     "key": "fuel_benchtop__2",
     "dataset": "fuel_benchtop",
     "global": -6.85,
-    "family": -13.0,
+    "family": -13.25,
     "nested": -8.53
    },
    {
@@ -5440,7 +4752,7 @@
     "key": "fuel_benchtop__3",
     "dataset": "fuel_benchtop",
     "global": -6.75,
-    "family": -9.97,
+    "family": -9.71,
     "nested": -15.28
    },
    {
@@ -5448,7 +4760,7 @@
     "key": "fuel_benchtop__4",
     "dataset": "fuel_benchtop",
     "global": -10.83,
-    "family": -17.74,
+    "family": -13.57,
     "nested": -26.06
    },
    {
@@ -5464,7 +4776,7 @@
     "key": "fuel_benchtop__6",
     "dataset": "fuel_benchtop",
     "global": -3.3,
-    "family": -2.43,
+    "family": -4.24,
     "nested": 1.07
    },
    {
@@ -5472,7 +4784,7 @@
     "key": "fuel_benchtop__7",
     "dataset": "fuel_benchtop",
     "global": 0.66,
-    "family": -3.57,
+    "family": -2.51,
     "nested": -5.3
    },
    {
@@ -5480,7 +4792,7 @@
     "key": "fuel_benchtop__8",
     "dataset": "fuel_benchtop",
     "global": -0.46,
-    "family": -5.81,
+    "family": -6.1,
     "nested": -4.3
    },
    {
@@ -5488,7 +4800,7 @@
     "key": "fuel_benchtop__9",
     "dataset": "fuel_benchtop",
     "global": -13.55,
-    "family": -14.07,
+    "family": -16.83,
     "nested": -17.65
    },
    {
@@ -5592,7 +4904,7 @@
     "key": "bioprocess_analytes_anton_532__0",
     "dataset": "bioprocess_analytes_anton_532",
     "global": 37.67,
-    "family": 0.4,
+    "family": 1.48,
     "nested": 1.58
    },
    {
@@ -5600,7 +4912,7 @@
     "key": "bioprocess_analytes_anton_532__1",
     "dataset": "bioprocess_analytes_anton_532",
     "global": -2.63,
-    "family": -1.37,
+    "family": -1.13,
     "nested": -2.02
    },
    {
@@ -5608,7 +4920,7 @@
     "key": "bioprocess_analytes_anton_532__2",
     "dataset": "bioprocess_analytes_anton_532",
     "global": -29.31,
-    "family": -29.0,
+    "family": -35.94,
     "nested": -20.55
    },
    {
@@ -5616,7 +4928,7 @@
     "key": "bioprocess_analytes_anton_785__0",
     "dataset": "bioprocess_analytes_anton_785",
     "global": -20.16,
-    "family": -15.15,
+    "family": -23.4,
     "nested": -14.55
    },
    {
@@ -5624,7 +4936,7 @@
     "key": "bioprocess_analytes_anton_785__1",
     "dataset": "bioprocess_analytes_anton_785",
     "global": -15.73,
-    "family": -8.06,
+    "family": -18.08,
     "nested": -24.62
    },
    {
@@ -5664,7 +4976,7 @@
     "key": "bioprocess_analytes_mettler_toledo__0",
     "dataset": "bioprocess_analytes_mettler_toledo",
     "global": 1.4,
-    "family": -22.25,
+    "family": -18.93,
     "nested": -16.86
    },
    {
@@ -5672,7 +4984,7 @@
     "key": "bioprocess_analytes_mettler_toledo__1",
     "dataset": "bioprocess_analytes_mettler_toledo",
     "global": -29.67,
-    "family": -15.6,
+    "family": -2.48,
     "nested": -9.82
    },
    {
@@ -5680,7 +4992,7 @@
     "key": "bioprocess_analytes_mettler_toledo__2",
     "dataset": "bioprocess_analytes_mettler_toledo",
     "global": -5.34,
-    "family": -24.29,
+    "family": -7.37,
     "nested": -5.55
    },
    {
@@ -5688,7 +5000,7 @@
     "key": "bioprocess_analytes_tec5__0",
     "dataset": "bioprocess_analytes_tec5",
     "global": -7.13,
-    "family": -23.16,
+    "family": -9.79,
     "nested": -16.51
    },
    {
@@ -5696,7 +5008,7 @@
     "key": "bioprocess_analytes_tec5__1",
     "dataset": "bioprocess_analytes_tec5",
     "global": -24.71,
-    "family": -35.72,
+    "family": -28.34,
     "nested": -31.19
    },
    {
@@ -5704,7 +5016,7 @@
     "key": "bioprocess_analytes_tec5__2",
     "dataset": "bioprocess_analytes_tec5",
     "global": -28.22,
-    "family": -29.53,
+    "family": -29.49,
     "nested": -30.62
    },
    {
@@ -5712,7 +5024,7 @@
     "key": "bioprocess_analytes_tornado__0",
     "dataset": "bioprocess_analytes_tornado",
     "global": -46.04,
-    "family": -43.27,
+    "family": -41.65,
     "nested": -39.29
    },
    {
@@ -5720,7 +5032,7 @@
     "key": "bioprocess_analytes_tornado__1",
     "dataset": "bioprocess_analytes_tornado",
     "global": -53.84,
-    "family": -43.24,
+    "family": -35.63,
     "nested": -39.75
    },
    {
@@ -5728,7 +5040,7 @@
     "key": "bioprocess_analytes_tornado__2",
     "dataset": "bioprocess_analytes_tornado",
     "global": -38.63,
-    "family": -38.63,
+    "family": -37.04,
     "nested": -39.41
    },
    {
@@ -5752,7 +5064,7 @@
     "key": "ecoli_metabolites_dig4bio__0",
     "dataset": "ecoli_metabolites_dig4bio",
     "global": -7.95,
-    "family": -16.74,
+    "family": -9.6,
     "nested": -19.82
    },
    {
@@ -5760,7 +5072,7 @@
     "key": "ecoli_metabolites_dig4bio__1",
     "dataset": "ecoli_metabolites_dig4bio",
     "global": -10.58,
-    "family": -9.76,
+    "family": -7.08,
     "nested": -14.73
    },
    {
@@ -5768,7 +5080,7 @@
     "key": "ecoli_metabolites_dig4bio__2",
     "dataset": "ecoli_metabolites_dig4bio",
     "global": -4.65,
-    "family": -7.42,
+    "family": -9.65,
     "nested": -19.0
    },
    {
@@ -5792,7 +5104,7 @@
     "key": "ht_raman_bio_catalysis_axp__2",
     "dataset": "ht_raman_bio_catalysis_axp",
     "global": -17.3,
-    "family": -8.04,
+    "family": -8.4,
     "nested": -27.74
    },
    {
@@ -5800,7 +5112,7 @@
     "key": "ht_raman_bio_catalysis_axp__3",
     "dataset": "ht_raman_bio_catalysis_axp",
     "global": -16.45,
-    "family": -8.06,
+    "family": -10.94,
     "nested": -37.39
    },
    {
@@ -5816,7 +5128,7 @@
     "key": "adenine_colloidal_silver__0",
     "dataset": "adenine_colloidal_silver",
     "global": -21.58,
-    "family": -23.68,
+    "family": -13.94,
     "nested": -22.45
    },
    {
@@ -5824,7 +5136,7 @@
     "key": "adenine_solid_gold__0",
     "dataset": "adenine_solid_gold",
     "global": -15.05,
-    "family": -13.7,
+    "family": -14.19,
     "nested": -15.22
    },
    {
@@ -5832,7 +5144,7 @@
     "key": "adenine_solid_silver__0",
     "dataset": "adenine_solid_silver",
     "global": -8.75,
-    "family": -14.95,
+    "family": -8.43,
     "nested": -14.87
    },
    {
@@ -5840,7 +5152,7 @@
     "key": "bioprocess_substrates__0",
     "dataset": "bioprocess_substrates",
     "global": -16.24,
-    "family": -16.26,
+    "family": -16.24,
     "nested": -18.61
    },
    {
@@ -5848,7 +5160,7 @@
     "key": "bioprocess_substrates__1",
     "dataset": "bioprocess_substrates",
     "global": -18.26,
-    "family": -18.88,
+    "family": -18.44,
     "nested": -25.48
    },
    {
@@ -5864,7 +5176,7 @@
     "key": "bioprocess_substrates__3",
     "dataset": "bioprocess_substrates",
     "global": -31.92,
-    "family": -33.45,
+    "family": -25.98,
     "nested": -32.55
    },
    {
@@ -5896,7 +5208,7 @@
     "key": "bioprocess_substrates__7",
     "dataset": "bioprocess_substrates",
     "global": -13.21,
-    "family": -14.0,
+    "family": -14.12,
     "nested": -16.56
    },
    {
@@ -5960,7 +5272,7 @@
     "key": "sugar_mixtures_low_snr__1",
     "dataset": "sugar_mixtures_low_snr",
     "global": -8.33,
-    "family": -4.46,
+    "family": -5.32,
     "nested": -16.07
    },
    {
@@ -5976,7 +5288,7 @@
     "key": "sugar_mixtures_low_snr__3",
     "dataset": "sugar_mixtures_low_snr",
     "global": -5.27,
-    "family": -9.14,
+    "family": -8.07,
     "nested": -7.1
    }
   ],

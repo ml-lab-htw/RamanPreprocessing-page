@@ -298,7 +298,7 @@
 
   function card(key) {
     const r = recipeMap[key];
-    const t4 = paper.table4.find((d) => d.recipe === key);
+    const t4 = paper.recipe_ranks.find((d) => d.recipe === key);
     const sAx = RP.json("data/" + state.set + "/axes.json");
     const el = d3.select("#recipe-card");
     sAx.then(function (ax) {
@@ -344,7 +344,7 @@
       grp.selectAll("button").data(rs).join("button").attr("type", "button").attr("class", "rbtn")
         .attr("aria-pressed", "false")
         .html(function (d) {
-          const t = paper.table4.find((x) => x.recipe === d.key);
+          const t = paper.recipe_ranks.find((x) => x.recipe === d.key);
           const e = t ? "<span class='eff" + (t.reg.significant && t.reg.median < 0 ? " good" : "") + "'>" + RP.minus(t.reg.text) + "%</span>" : "<span class='eff'>ref</span>";
           return "<span>" + d.key + "</span>" + e;
         })
@@ -379,7 +379,7 @@
   async function init() {
     [recipes, sets, paper] = await Promise.all([RP.json("data/recipes.json"), RP.json("data/sets.json"), RP.json("data/paper.json")]);
     recipeMap = Object.fromEntries(recipes.recipes.map((r) => [r.key, r]));
-    paper.table4.forEach(function (d, k) { ranks[d.recipe] = { reg: k + 1 }; }); /* Table 4 is sorted by the regression median */
+    paper.recipe_ranks.forEach(function (d, k) { ranks[d.recipe] = { reg: k + 1 }; }); /* Table 4 is sorted by the regression median */
     rawChart = SpecChart(document.getElementById("raw-chart"), 210);
     procChart = SpecChart(document.getElementById("proc-chart"), 280);
     rawChart.peers = [procChart]; procChart.peers = [rawChart];
@@ -398,7 +398,7 @@
     d3.select("#overlay-toggle").on("change", function () { state.overlay = this.checked; draw(true); });
     RP.bus.on("recipe.explorer", (key) => select(key));
     RP.bus.on("theme.card", () => card(state.recipe));
-    select(paper.fig4.global_recipe, false);
+    select(paper.model_gap.global_recipe, false);
   }
   let spins = 0;
 

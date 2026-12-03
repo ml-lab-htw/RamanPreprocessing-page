@@ -10,9 +10,9 @@
   }
 
   /* ------------------------------------------------------------ Fig. 1 */
-  function fig1(paper) {
-    const F = paper.fig1;
-    const svgEl = document.getElementById("fig1-svg");
+  function effectMap(paper) {
+    const F = paper.effect_map;
+    const svgEl = document.getElementById("effect-svg");
     const svg = d3.select(svgEl);
     let task = "regression";
     const SPEC = {
@@ -27,7 +27,7 @@
 
     function legend() {
       const sp = SPEC[task];
-      const L = d3.select("#fig1-legend").html("");
+      const L = d3.select("#effect-legend").html("");
       const g = L.append("span").style("display", "inline-flex").style("align-items", "center").style("gap", "6px");
       g.append("span").text(sp.sign < 0 ? "+" + sp.lim + "% worse" : "−" + sp.lim + " pp worse");
       const bar = g.append("span").style("display", "inline-block").style("width", "120px").style("height", "10px").style("border-radius", "5px");
@@ -132,21 +132,21 @@
       legend();
     }
 
-    d3.selectAll("#fig1-seg button").on("click", function () {
+    d3.selectAll("#effect-seg button").on("click", function () {
       const tk = this.dataset.task;
       if (tk === task) return;
       task = tk;
-      d3.selectAll("#fig1-seg button").attr("aria-pressed", function () { return String(this.dataset.task === task); });
+      d3.selectAll("#effect-seg button").attr("aria-pressed", function () { return String(this.dataset.task === task); });
       draw(true);
     });
     RP.onResize(svgEl.parentNode, function (w) { W = w - 34; draw(false); });
-    RP.bus.on("theme.fig1", () => { svg.attr("data-w", null); draw(false); });
+    RP.bus.on("theme.effect", () => { svg.attr("data-w", null); draw(false); });
   }
 
   /* ------------------------------------------------------------ Fig. 4 */
-  function fig4(paper) {
-    const F = paper.fig4;
-    const svgEl = document.getElementById("fig4-svg");
+  function modelGap(paper) {
+    const F = paper.model_gap;
+    const svgEl = document.getElementById("gap-svg");
     const svg = d3.select(svgEl);
     const RULES = ["none", "global", "cv", "oracle"];
     const NAMES = { none: "no preprocessing", global: "global recipe (" + F.global_recipe + ")", cv: "per-task CV", oracle: "oracle" };
@@ -231,7 +231,7 @@
 
     function setRule(r, animate) {
       rule = r;
-      d3.selectAll("#fig4-seg button").attr("aria-pressed", function () { return String(this.dataset.rule === rule); });
+      d3.selectAll("#gap-seg button").attr("aria-pressed", function () { return String(this.dataset.rule === rule); });
       apply(animate);
     }
 
@@ -248,14 +248,14 @@
       })();
     }
 
-    d3.selectAll("#fig4-seg button").on("click", function () {
+    d3.selectAll("#gap-seg button").on("click", function () {
       if (playing) { clearTimeout(playing); playing = null; }
       setRule(this.dataset.rule, true);
     });
-    d3.select("#fig4-play").on("click", play);
+    d3.select("#gap-play").on("click", play);
     RP.onResize(svgEl.parentNode, function (w) { W = w - 34; draw(); });
     if (!RP.reduced) RP.onVisible(svgEl, play, 0.5);
-    RP.bus.on("theme.fig4", draw);
+    RP.bus.on("theme.gap", draw);
   }
 
   /* ------------------------------------------------------------ Fig. 2 tabs, lightbox */
@@ -277,118 +277,9 @@
   }
 
   /* ------------------------------------------------------------ Fig. 2: critical-difference diagrams */
-  function fig2(paper) {
-    const F = paper.fig2;
-    const svgEl = document.getElementById("fig2-svg");
-    const svg = d3.select(svgEl);
-    let task = "regression", W = 800, hover = null, first = true;
-    const gAxis = svg.append("g").attr("class", "axis");
-    const gCl = svg.append("g");
-    const gLimbs = svg.append("g");
-    const cdG = svg.append("g");
-
-    function layout() {
-      const d = F[task];
-      const k = d.ranks.length, nLeft = Math.ceil(k / 2), rowH = 22;
-      const width = Math.max(640, W);
-      const labW = 158;
-      const lo = Math.floor(d.ranks[0].rank - 0.5), hi = Math.ceil(d.ranks[k - 1].rank + 0.5);
-      const x = d3.scaleLinear().domain([lo, hi]).range([labW + 14, width - labW - 14]);
-      const nCl = Math.max(F.regression.cliques.length, F.classification.cliques.length);
-      const axisY = 46 + nCl * 6 + 18;
-      const rows = d.ranks.map((r, i) => {
-        const left = i < nLeft;
-        const row = left ? i : k - 1 - i;
-        return Object.assign({}, r, { i: i, left: left, y: axisY + 18 + (row + 1) * rowH, x: x(r.rank),
-          anchor: left ? x.range()[0] : x.range()[1] });
-      });
-      return { d, k, x, axisY, rows, width, H: axisY + 18 + (nLeft + 1) * rowH + 6, lo, hi };
-    }
-
-    function draw(animate) {
-      const L = layout();
-      const t = svg.transition().duration(animate ? DUR : 0).ease(d3.easeCubicInOut);
-      svg.attr("width", L.width).attr("height", L.H).attr("viewBox", "0 0 " + L.width + " " + L.H);
-      gAxis.attr("transform", "translate(0," + L.axisY + ")").transition(t)
-        .call(d3.axisTop(L.x).ticks(L.hi - L.lo).tickFormat(d3.format("d")).tickSizeOuter(0));
-      const noneIdx = L.d.ranks.findIndex((r) => r.recipe === "none");
-      const cl = gCl.selectAll("line").data(L.d.cliques).join(
-        (en) => en.append("line").attr("stroke-width", 3.4).attr("stroke-linecap", "round").attr("opacity", 0)
-          .attr("x1", (c) => L.x(L.d.ranks[c[0]].rank)).attr("x2", (c) => L.x(L.d.ranks[c[0]].rank)));
-      cl.attr("y1", (c, j) => L.axisY - 24 - j * 6).attr("y2", (c, j) => L.axisY - 24 - j * 6)
-        .attr("stroke", (c) => (c[0] <= noneIdx && noneIdx <= c[1] ? RP.css("--ghost") : RP.css("--worse")))
-        .transition(t).attr("opacity", 1)
-        .attr("x1", (c) => L.x(L.d.ranks[c[0]].rank) - 3).attr("x2", (c) => L.x(L.d.ranks[c[1]].rank) + 3);
-      const path = (r) => "M" + r.x + "," + L.axisY + "V" + r.y + "H" + r.anchor;
-      const g = gLimbs.selectAll("g.limb").data(L.rows, (r) => r.recipe).join((en) => {
-        const e = en.append("g").attr("class", "limb").style("cursor", "pointer");
-        e.append("path").attr("fill", "none");
-        e.append("text").style("font-family", "var(--font-mono)").style("font-size", "11.5px");
-        e.append("rect").attr("fill", "transparent");
-        return e;
-      });
-      g.select("path").transition(t).attr("d", path)
-        .attr("stroke", (r) => (r.recipe === "none" ? RP.css("--ink") : RP.css("--ghost")))
-        .attr("stroke-width", (r) => (r.recipe === "none" ? 2 : 1.1));
-      g.select("text").attr("text-anchor", (r) => (r.left ? "end" : "start"))
-        .style("font-weight", (r) => (r.recipe === "none" ? 700 : 400))
-        .style("fill", (r) => (r.vs_none === "better" ? RP.css("--ink") : RP.css("--muted")))
-        .text((r) => r.recipe)
-        .transition(t).attr("x", (r) => r.anchor + (r.left ? -8 : 8)).attr("y", (r) => r.y + 4);
-      g.select("rect").attr("x", (r) => (r.left ? r.anchor - 156 : r.x)).attr("y", (r) => r.y - 10)
-        .attr("width", (r) => (r.left ? r.x - r.anchor + 156 : r.anchor - r.x + 156)).attr("height", 20);
-      g.on("mouseenter", function (ev, r) { hover = r.recipe; focus(L); })
-        .on("mousemove", function (ev, r) {
-          const d = L.d;
-          RP.tip("<span class='mono'>" + r.recipe + "</span><br>mean rank <b>" + r.rank.toFixed(2) + "</b> (" + (r.i + 1) + " of " + d.ranks.length + ")<br>" +
-            (r.recipe === "none" ? "the reference" : r.vs_none === "better" ? "ranks significantly above none" :
-              r.vs_none === "worse" ? "ranks significantly below none" : "not significantly different from none"), ev);
-        })
-        .on("mouseleave", function () { hover = null; focus(L); RP.untip(); })
-        .on("click", (ev, r) => goToRecipe(r.recipe));
-      cdG.selectAll("*").remove();
-      const x0 = L.x.range()[0];
-      cdG.append("line").attr("x1", x0).attr("x2", x0 + L.x(L.lo + L.d.cd) - L.x(L.lo)).attr("y1", 18).attr("y2", 18)
-        .attr("stroke", RP.css("--ink")).attr("stroke-width", 2);
-      [x0, x0 + L.x(L.lo + L.d.cd) - L.x(L.lo)].forEach((xx) => cdG.append("line").attr("x1", xx).attr("x2", xx).attr("y1", 13).attr("y2", 23).attr("stroke", RP.css("--ink")));
-      cdG.append("text").attr("x", x0 + L.x(L.lo + L.d.cd) - L.x(L.lo) + 8).attr("y", 22).style("fill", RP.css("--ink"))
-        .text("CD = " + L.d.cd.toFixed(2) + ", N = " + d3.format(",")(L.d.n_blocks) + " (model, target) pairs");
-      focus(L);
-      if (animate === "intro") {
-        g.select("path").each(function (r, i) {
-          const len = this.getTotalLength();
-          d3.select(this).attr("stroke-dasharray", len + " " + len).attr("stroke-dashoffset", len)
-            .transition().delay(i * 35).duration(700).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0)
-            .on("end", function () { d3.select(this).attr("stroke-dasharray", null); });
-        });
-        g.select("text").attr("opacity", 0).transition().delay((r, i) => 300 + i * 35).duration(400).attr("opacity", 1);
-        cl.attr("opacity", 0).transition().delay((c, j) => 900 + j * 60).duration(400).attr("opacity", 1);
-      }
-    }
-
-    function focus(L) {
-      const idx = hover ? L.d.ranks.findIndex((r) => r.recipe === hover) : -1;
-      gLimbs.selectAll("g.limb").attr("opacity", (r) => (idx < 0 || r.recipe === hover ? 1 : 0.35))
-        .select("path").attr("stroke", (r) => (r.recipe === hover ? RP.css("--accent") : r.recipe === "none" ? RP.css("--ink") : RP.css("--ghost")))
-        .attr("stroke-width", (r) => (r.recipe === hover ? 2.4 : r.recipe === "none" ? 2 : 1.1));
-      gCl.selectAll("line").attr("opacity", (c) => (idx < 0 || (c[0] <= idx && idx <= c[1]) ? 1 : 0.12));
-    }
-
-    d3.selectAll("#fig2-seg button").on("click", function () {
-      if (this.dataset.task === task) return;
-      task = this.dataset.task;
-      d3.selectAll("#fig2-seg button").attr("aria-pressed", function () { return String(this.dataset.task === task); });
-      draw(true);
-    });
-    RP.onResize(svgEl.parentNode, function (w) { W = w - 34; draw(false); });
-    if (!RP.reduced) RP.onVisible(svgEl, () => draw("intro"), 0.3);
-    RP.bus.on("theme.fig2", () => draw(false));
-  }
-
-  /* ------------------------------------------------------------ Fig. 3: variance shares */
-  function fig3(paper) {
-    const rows = paper.fig3;
-    const svgEl = document.getElementById("fig3-svg");
+  function variance(paper) {
+    const rows = paper.variance;
+    const svgEl = document.getElementById("var-svg");
     const svg = d3.select(svgEl);
     const COMP = [
       { k: "model", name: "model", col: () => RP.css("--oracle"), txt: () => RP.css("--surface") },
@@ -438,7 +329,7 @@
     }
 
     function legend() {
-      d3.select("#fig3-legend").selectAll("button").data(COMP).join("button").attr("type", "button")
+      d3.select("#var-legend").selectAll("button").data(COMP).join("button").attr("type", "button")
         .attr("aria-pressed", (c) => String(first === c.k))
         .html((c) => "<i style='background:" + c.col() + ";border-radius:2px'></i>" + c.name)
         .on("click", (ev, c) => { first = first === c.k ? null : c.k; legend(); draw(true); });
@@ -446,80 +337,13 @@
     legend();
     RP.onResize(svgEl.parentNode, function (w) { W = w - 34; draw(false); });
     if (!RP.reduced) RP.onVisible(svgEl, () => draw("intro"), 0.4);
-    RP.bus.on("theme.fig3", () => { legend(); draw(false); });
+    RP.bus.on("theme.var", () => { legend(); draw(false); });
   }
 
   /* ------------------------------------------------------------ Fig. 5: in-sample vs held out */
-  function fig5(paper) {
-    const F = paper.fig5;
-    const svgEl = document.getElementById("fig5-svg");
-    const svg = d3.select(svgEl);
-    let W = 900, phase = "held";
-    const SPEC = {
-      regression: { title: "(a) Regression: change in RMSE (%)", dom: [-33, 13], better: "← better" },
-      classification: { title: "(b) Classification: change in balanced accuracy (pp)", dom: [-4, 24], better: "better →" }
-    };
-
-    function draw(mode) {
-      const width = Math.max(560, W);
-      const side = width >= 760;
-      const pw = side ? (width - 30) / 2 : width;
-      const rowH = 22, top = 36;
-      const ph = (task) => top + F[task].length * rowH + 40;
-      const H = side ? Math.max(ph("regression"), ph("classification")) : ph("regression") + ph("classification") + 10;
-      svg.attr("width", width).attr("height", H).attr("viewBox", "0 0 " + width + " " + H);
-      svg.selectAll("*").remove();
-      ["regression", "classification"].forEach(function (task, pi) {
-        const sp = SPEC[task];
-        const ox = side ? pi * (pw + 30) : 0, oy = side ? 0 : pi * (ph("regression") + 10);
-        const g = svg.append("g").attr("transform", "translate(" + ox + "," + oy + ")");
-        const labW = 92;
-        const x = d3.scaleLinear().domain(sp.dom).range([labW, pw - 10]);
-        const rows = F[task];
-        const y = (i) => top + i * rowH + rowH / 2;
-        g.append("text").attr("x", 0).attr("y", 14).style("font-weight", 600).style("fill", "var(--ink)").text(sp.title);
-        g.append("text").attr("x", pw - 10).attr("y", 14).attr("text-anchor", "end").style("fill", "var(--better)").style("font-weight", 600).text(sp.better);
-        g.append("g").attr("class", "grid").attr("transform", "translate(0," + (top + rows.length * rowH) + ")")
-          .call(d3.axisBottom(x).ticks(6).tickSize(-(rows.length * rowH)).tickFormat(""));
-        g.append("g").attr("class", "axis").attr("transform", "translate(0," + (top + rows.length * rowH) + ")")
-          .call(d3.axisBottom(x).ticks(6).tickFormat((v) => RP.minus(v)).tickSizeOuter(0));
-        g.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top - 4).attr("y2", top + rows.length * rowH);
-        const r = g.selectAll("g.m5").data(rows).join("g").attr("class", "m5").attr("transform", (d, i) => "translate(0," + y(i) + ")");
-        r.append("text").attr("x", labW - 10).attr("y", 4).attr("text-anchor", "end").style("font-weight", 700)
-          .style("fill", (d) => RP.famColor(d.family)).text((d) => d.model);
-        const ci = r.append("line").attr("stroke", (d) => RP.famColor(d.family)).attr("stroke-width", 2).attr("stroke-linecap", "round")
-          .attr("opacity", (d) => (d.stable ? 0.9 : 0.45));
-        r.append("line").attr("class", "tick").attr("x1", (d) => x(d.ins)).attr("x2", (d) => x(d.ins)).attr("y1", -8).attr("y2", 8)
-          .attr("stroke", RP.css("--ink")).attr("stroke-width", 2);
-        const dot = r.append("circle").attr("r", 5).attr("stroke", (d) => RP.famColor(d.family)).attr("stroke-width", 1.6)
-          .attr("fill", (d) => (d.stable ? RP.famColor(d.family) : RP.css("--surface")));
-        r.append("rect").attr("x", 0).attr("y", -rowH / 2).attr("width", pw).attr("height", rowH).attr("fill", "transparent")
-          .on("mousemove", function (ev, d) {
-            const u = task === "regression" ? "%" : " pp";
-            RP.tip("<b>" + d.model + "</b> · best recipe <span class='mono'>" + d.recipe + "</span><br>chosen and scored on all datasets: <b>" + RP.sgn(d.ins) + u +
-              "</b><br>held out: <b>" + RP.sgn(d.held) + u + "</b> [" + RP.sgn(d.lo) + ", " + RP.sgn(d.hi) + "]<br>" +
-              (d.stable ? "interval excludes 0" : "interval includes 0"), ev);
-          }).on("mouseleave", RP.untip);
-        const end = (sel) => sel.attr("cx", (d) => x(d.held));
-        const endCi = (sel) => sel.attr("x1", (d) => x(d.lo)).attr("x2", (d) => x(d.hi));
-        if (mode === "replay") {
-          dot.attr("cx", (d) => x(d.ins));
-          ci.attr("x1", (d) => x(d.ins)).attr("x2", (d) => x(d.ins));
-          dot.transition().delay((d, i) => 400 + i * 50).duration(900).ease(d3.easeCubicInOut).call(end);
-          ci.transition().delay((d, i) => 400 + i * 50).duration(900).ease(d3.easeCubicInOut).call(endCi);
-        } else { end(dot); endCi(ci); }
-      });
-    }
-    d3.select("#fig5-play").on("click", () => draw("replay"));
-    RP.onResize(svgEl.parentNode, function (w) { W = w - 34; draw(); });
-    if (!RP.reduced) RP.onVisible(svgEl, () => draw("replay"), 0.35);
-    RP.bus.on("theme.fig5", () => draw());
-  }
-
-  /* ------------------------------------------------------------ Fig. 6: selection by size */
-  function fig6(paper) {
-    const F = paper.fig6;
-    const svgEl = document.getElementById("fig6-svg");
+  function bySize(paper) {
+    const F = paper.by_size;
+    const svgEl = document.getElementById("size-svg");
     const svg = d3.select(svgEl);
     const RULES = [
       { k: "global", name: "global recipe", col: () => "#56b4e9", shape: d3.symbolCircle },
@@ -602,7 +426,7 @@
     }
 
     function legend() {
-      d3.select("#fig6-legend").selectAll("button").data(RULES).join("button").attr("type", "button")
+      d3.select("#size-legend").selectAll("button").data(RULES).join("button").attr("type", "button")
         .attr("aria-pressed", (r) => String(on[r.k]))
         .html((r) => "<i style='background:" + r.col() + "'></i>" + r.name)
         .on("click", function (ev, r) {
@@ -612,13 +436,13 @@
         });
     }
     legend();
-    d3.select("#fig6-play").on("click", () => draw("intro"));
+    d3.select("#size-play").on("click", () => draw("intro"));
     RP.onResize(svgEl.parentNode, function (w) { W = w - 34; draw(); });
     if (!RP.reduced) RP.onVisible(svgEl, () => draw("intro"), 0.35);
-    RP.bus.on("theme.fig6", () => { legend(); draw(); });
+    RP.bus.on("theme.size", () => { legend(); draw(); });
   }
 
   RP.figures = {
-    init: function (paper) { fig1(paper); fig2(paper); fig3(paper); fig4(paper); fig5(paper); fig6(paper); tabs(); }
+    init: function (paper) { effectMap(paper); variance(paper); modelGap(paper); bySize(paper); tabs(); }
   };
 })();

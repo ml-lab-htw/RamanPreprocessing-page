@@ -3,10 +3,9 @@
 Single-page site for the paper by Mario Koddenbrock, Christoph Lange and Erik Rodner. It contains:
 
 - **Recipe explorer.** All 26 preprocessing recipes, precomputed on 100 synthetic spectra and on 100 real spectra from three benchmark datasets. "Generate new" draws another precomputed spectrum. Each recipe shows its result in the benchmark.
-- **Main paper content.** All tables and figures of the main paper:
-  - Figs. 1 and 4 and Table 4 are redrawn as interactive charts.
-  - Figs. 2, 3, 5 and 6 are the paper's own figures.
-  - Tables 1, 2, 3, 5 and 6 are HTML tables.
+- **Main paper content.** All tables and figures of the main paper, in its order:
+  - Figs. 2 to 5 are redrawn as interactive charts; Fig. 1 is the paper's own figure. Every chart also opens the paper's figure.
+  - Tables 1 to 5 are HTML tables.
 
 Plain HTML, CSS and JavaScript with D3 from a CDN. There is no build step.
 
@@ -25,8 +24,8 @@ The site is static; these scripts produced what is in `data/` and `assets/figure
 ```bash
 # recipe outputs (needs raman-bench>=1.6.0 and a local copy of the RamanBench Hugging Face mirror)
 python tools/build_spectra.py --mirror <RamanBench mirror snapshot>
-# paper numbers: Tables 2, 4, 5, 6 parsed from the paper's .tex, Figs. 1 and 4 from the analysis CSVs
-python tools/build_paper_data.py --paper <paper repo> --native <analysis dir>/study1_GSB/native
+# paper numbers: Tables 2, 4, 5 (and the ESI recipe ranks for the explorer) parsed from the paper's .tex, Figs. 2 to 5 from the analysis CSVs
+python tools/build_paper_data.py --paper <paper repo> --native <analysis dir>/study1_GSB_merged/native
 # paper figures as SVG (poppler's pdftocairo)
 bash tools/build_figures.sh <paper repo>
 # checks; the comparisons with the paper run when PAPER_DIR is set
