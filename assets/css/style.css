@@ -192,6 +192,7 @@ table.data tr.ours td { background: color-mix(in srgb, var(--accent) 9%, transpa
 table.data tr.sub td { color: var(--muted); }
 table.data tr.grouprow td { font-style: italic; color: var(--muted); padding-top: 14px; border-bottom: 0; }
 table.data tr.total td { font-weight: 700; border-top: 1px solid var(--ink); }
+table.data tr.block td { padding-top: 0.8em; color: var(--muted, inherit); font-weight: 400; }
 table.data .gray { color: var(--faint); }
 table.data .bold { font-weight: 700; }
 table.data .ci { color: var(--faint); font-size: 11px; margin-left: 4px; }

@@ -267,9 +267,9 @@
 
       <figure class="fig reveal" id="tab-family">
         <div class="fig-head"><span class="fig-num">Table 4</span>
-          <span class="fig-claim">In regression choosing per task by CV beats both the family and the global recipe in every family.</span></div>
+          <span class="fig-claim">Choosing per task by CV beats both the family and the global recipe in every regression family and over all models in classification.</span></div>
         <div class="panel scroll-x"><table class="data" id="t-family"></table></div>
-        <figcaption class="fig-desc">Median change in RMSE against no preprocessing (%, negative = better) over the family's (model, target) pairs, with its 95% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle. Worse: share of pairs with higher RMSE than no preprocessing. The family recipe shown is chosen on all datasets; each dataset is scored with the choice made on all other datasets.</figcaption>
+        <figcaption class="fig-desc">Family recipe: the recipe shown is chosen on all datasets; each dataset is scored with the choice on all other datasets. Median: change against no preprocessing, in % of RMSE or pp of balanced accuracy, median over the (model, target) pairs of the family or of all models with its 95% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle, an upper bound chosen on the test folds. Worse: share of pairs worse than no preprocessing. Per-task CV against the family recipe on the same pairs: a median of 3.7% lower RMSE (1.2 to 7.7) and 1.3 pp higher balanced accuracy (0.6 to 3.3), better on 63% and 74% of the pairs.</figcaption>
       </figure>
     </div>
   </section>
@@ -282,12 +282,6 @@
         <p class="lede">A recipe can be fixed for all models (global) or per model family on other datasets, or chosen for each task by cross-validation inside its training folds. The oracle picks the best recipe on the test folds and only bounds what a choice could gain.</p>
       </div>
 
-      <figure class="fig reveal" id="tab-rules">
-        <div class="fig-head"><span class="fig-num">Table 5</span>
-          <span class="fig-claim">Per-task CV is the best and most reliable selection rule.</span></div>
-        <div class="panel scroll-x"><table class="data" id="t-rules"></table></div>
-        <figcaption class="fig-desc">Change against <code>none</code> pooled over models: median over (model, target) pairs with its 95% bootstrap interval (drawn as the bar; RMSE: negative = better), gray where it includes zero; bold: largest gain and fewest pairs worse, without the oracle. Worse: pairs worse than <code>none</code> (%). Oracle: the best recipe per pair chosen on its test folds, an upper bound. Per-task CV against the family recipe on the same pairs: a median of 3.7% lower RMSE (1.2 to 7.7) and 1.3 pp higher balanced accuracy (0.6 to 3.3), better on 63% and 74% of the pairs.</figcaption>
-      </figure>
 
       <figure class="fig reveal" id="fig-size">
         <div class="fig-head"><span class="fig-num">Fig. 6</span>

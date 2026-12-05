@@ -854,7 +854,8 @@
     ],
     "gray": false,
     "bold": false
-   }
+   },
+   "task": "regression"
   },
   {
    "family": "SVM (1)",
@@ -897,7 +898,8 @@
     ],
     "gray": false,
     "bold": false
-   }
+   },
+   "task": "regression"
   },
   {
    "family": "Tree ensembles (3)",
@@ -940,7 +942,8 @@
     ],
     "gray": false,
     "bold": false
-   }
+   },
+   "task": "regression"
   },
   {
    "family": "Deep networks (2)",
@@ -983,7 +986,8 @@
     ],
     "gray": false,
     "bold": false
-   }
+   },
+   "task": "regression"
   },
   {
    "family": "TFMs (4)",
@@ -1026,7 +1030,8 @@
     ],
     "gray": false,
     "bold": false
-   }
+   },
+   "task": "regression"
   },
   {
    "family": "All models (14)",
@@ -1069,101 +1074,52 @@
     ],
     "gray": false,
     "bold": false
-   }
-  }
- ],
- "selection_rules": [
-  {
-   "rule": "Global",
-   "rmse": {
-    "median": "-10.8",
-    "ci": [
-     -15.8,
-     -6.4
-    ],
-    "worse": 30,
-    "gray": false,
-    "bold": false
    },
-   "ba": {
+   "task": "regression"
+  },
+  {
+   "family": "All models (15)",
+   "global": {
     "median": "+1.6",
     "ci": [
      0.4,
      5.0
     ],
-    "worse": 28,
     "gray": false,
-    "bold": false
-   }
-  },
-  {
-   "rule": "Family",
-   "rmse": {
-    "median": "-11.3",
-    "ci": [
-     -16.1,
-     -8.3
-    ],
-    "worse": 26,
-    "gray": false,
-    "bold": false
+    "bold": false,
+    "worse": 28
    },
-   "ba": {
+   "family_recipe": {
+    "recipe": "per family",
     "median": "+0.6",
     "ci": [
-     -0.0,
+     0.0,
      1.9
     ],
-    "worse": 39,
     "gray": true,
-    "bold": false
-   }
-  },
-  {
-   "rule": "Per-task CV",
-   "rmse": {
-    "median": "-16.9",
-    "ci": [
-     -22.8,
-     -12.8
-    ],
-    "worse": 19,
-    "gray": false,
-    "bold": true
+    "bold": false,
+    "worse": 39
    },
-   "ba": {
+   "per_task_cv": {
     "median": "+1.8",
     "ci": [
      1.1,
      5.9
     ],
-    "worse": 14,
     "gray": false,
-    "bold": true
-   }
-  },
-  {
-   "rule": "Oracle",
-   "rmse": {
-    "median": "-25.8",
-    "ci": [
-     -32.7,
-     -21.3
-    ],
-    "worse": 0,
-    "gray": false,
-    "bold": false
+    "bold": true,
+    "worse": 14
    },
-   "ba": {
+   "oracle": {
     "median": "+3.6",
     "ci": [
      2.2,
      7.0
     ],
-    "worse": 0,
     "gray": false,
     "bold": false
-   }
+   },
+   "task": "classification"
   }
  ],
  "effect_map": {

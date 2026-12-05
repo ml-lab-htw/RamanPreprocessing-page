@@ -52,7 +52,7 @@ def test_every_sample_has_every_recipe_with_the_axis_length(s):
 
 def test_paper_json_shapes():
     p = load("paper.json")
-    assert len(p["recipe_ranks"]) == 25 and len(p["family_recipes"]) == 6 and len(p["selection_rules"]) == 4
+    assert len(p["recipe_ranks"]) == 25 and len(p["family_recipes"]) == 7
     assert len(p["model_gap"]["rows"]) == 14 and len(p["effect_map"]["order"]) == 25
     assert {r["recipe"] for r in p["recipe_ranks"]} == set(p["effect_map"]["order"])
     # numbers stated in the paper's captions and text
@@ -68,7 +68,6 @@ def test_tables_match_the_paper_tex():
     assert p["table2"] == b.table2(PAPER)
     assert p["recipe_ranks"] == b.recipe_ranks(PAPER)
     assert p["family_recipes"] == b.family_recipes(PAPER)
-    assert p["selection_rules"] == b.selection_rules(PAPER)
     b.check_table1(PAPER, p["table1"])
 
 

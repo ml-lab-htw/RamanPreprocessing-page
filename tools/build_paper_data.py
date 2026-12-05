@@ -1,4 +1,4 @@
-"""Collect the main paper's numbers for the page: Tables 2, 4 and 5 parsed from the paper's own .tex
+"""Collect the main paper's numbers for the page: Tables 2 and 4 parsed from the paper's own .tex
 files (so the page shows exactly the published values), Figs. 2 to 5 from the analysis CSVs that drew
 them, Table 1 transcribed with its citations spelled out. The recipe ranks (an ESI table) feed the
 recipe explorer's cards. Keys name the content, not the figure number.
@@ -97,7 +97,7 @@ def recipe_ranks(paper: Path):
 def family_recipes(paper: Path):
     rows = tex_rows(paper / "tables" / "family_recipes.tex")
     out = []
-    for r in rows:
+    for k, r in enumerate(rows):
         def med(i):
             return {"median": num(r[i], r[i + 1]), "ci": interval(r[i + 2]), "gray": r[i]["gray"],
                     "bold": r[i]["bold"]}
@@ -105,21 +105,9 @@ def family_recipes(paper: Path):
                     "global": {**med(1), "worse": int(r[4]["text"])},
                     "family_recipe": {"recipe": r[5]["text"], **med(6), "worse": int(r[9]["text"])},
                     "per_task_cv": {**med(10), "worse": int(r[13]["text"])},
-                    "oracle": med(14)})
-    assert len(out) == 6, len(out)
-    return out
-
-
-def selection_rules(paper: Path):
-    rows = tex_rows(paper / "tables" / "selection_rules.tex")
-    out = []
-    for r in rows:
-        out.append({"rule": r[0]["text"],
-                    "rmse": {"median": num(r[1], r[2]), "ci": interval(r[3]), "worse": int(r[4]["text"]),
-                             "gray": r[1]["gray"], "bold": r[1]["bold"]},
-                    "ba": {"median": num(r[5], r[6]), "ci": interval(r[7]), "worse": int(r[8]["text"]),
-                           "gray": r[5]["gray"], "bold": r[5]["bold"]}})
-    assert [x["rule"] for x in out] == ["Global", "Family", "Per-task CV", "Oracle"], out
+                    "oracle": med(14), "task": "regression" if k < 6 else "classification"})
+    # since 2026-12-05 the former Table 5 is merged in: five families and all models in regression, all models in classification
+    assert len(out) == 7 and out[5]["family"].startswith("All models") and out[6]["family"].startswith("All models"), out
     return out
 
 
@@ -226,7 +214,7 @@ def main():
     t1 = table1()
     check_table1(a.paper, t1)
     out = {"table1": t1, "table2": table2(a.paper), "recipe_ranks": recipe_ranks(a.paper),
-           "family_recipes": family_recipes(a.paper), "selection_rules": selection_rules(a.paper),
+           "family_recipes": family_recipes(a.paper),
            "effect_map": effect_map(a.native), "variance": variance(a.native), "model_gap": model_gap(a.native),
            "by_size": by_size(a.native)}
     (ROOT / "data" / "paper.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))

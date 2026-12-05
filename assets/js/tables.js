@@ -110,15 +110,22 @@
     const th = T.append("thead");
     const g = th.append("tr");
     g.append("th");
-    g.append("th").attr("class", "grp").attr("colspan", 2).html("Global recipe (<code>bc_snv_avgpool</code>)");
+    g.append("th").attr("class", "grp").attr("colspan", 2).text("Global recipe");
     g.append("th").attr("class", "grp").attr("colspan", 3).text("Family recipe");
     g.append("th").attr("class", "grp").attr("colspan", 2).text("Per-task CV");
     g.append("th").attr("class", "grp").text("Oracle");
     th.append("tr").selectAll("th").data(["Family (models)", "Median", "Worse (%)", "Recipe", "Median", "Worse (%)", "Median", "Worse (%)", "Median"])
       .join("th").attr("class", (d, i) => (i === 3 ? "l" : null)).text((d) => d);
     const tb = T.append("tbody");
-    rows.forEach(function (r, k) {
-      const tr = tb.append("tr").attr("class", k === rows.length - 1 ? "total" : null);
+    const heads = {regression: "Regression: RMSE (%) ↓; global recipe <code>bc_snv_avgpool</code>",
+                   classification: "Classification: balanced accuracy (pp) ↑; global recipe <code>sg_rubberband_snv</code>"};
+    let task = null;
+    rows.forEach(function (r) {
+      if (r.task !== task) {  // block heading per task type, as in the paper
+        task = r.task;
+        tb.append("tr").attr("class", "block").append("td").attr("class", "l").attr("colspan", 9).html("<em>" + heads[task] + "</em>");
+      }
+      const tr = tb.append("tr").attr("class", r.family.startsWith("All models") ? "total" : null);
       tr.append("td").text(r.family);
       tr.append("td").html(med(r.global));
       tr.append("td").text(r.global.worse);
@@ -130,28 +137,6 @@
       tr.append("td").html(med(r.per_task_cv));
       tr.append("td").text(r.per_task_cv.worse);
       tr.append("td").html(med(r.oracle));
-    });
-  }
-
-  function selectionRules(rows) {
-    const T = d3.select("#t-rules");
-    const th = T.append("thead");
-    const g = th.append("tr");
-    g.append("th");
-    g.append("th").attr("class", "grp").attr("colspan", 3).text("RMSE (%)");
-    g.append("th").attr("class", "grp").attr("colspan", 3).text("Balanced accuracy (pp)");
-    th.append("tr").selectAll("th").data(["Rule", "Median", "", "Worse", "Median", "", "Worse"])
-      .join("th").attr("class", (d, i) => (i < 1 ? "l" : null)).text((d) => d);
-    const tb = T.append("tbody");
-    rows.forEach(function (r) {
-      const tr = tb.append("tr").attr("class", r.rule === "Oracle" ? "total" : null);
-      tr.append("td").attr("class", "l").style("font-weight", 600).text(r.rule);
-      tr.append("td").html(med(r.rmse));
-      tr.append("td").attr("class", "bar").html(iqrBar(r.rmse.ci[0], r.rmse.ci[1], Number(r.rmse.median), [-34, 4], !r.rmse.gray, true));
-      tr.append("td").text(r.rmse.worse);
-      tr.append("td").html(med(r.ba));
-      tr.append("td").attr("class", "bar").html(iqrBar(r.ba.ci[0], r.ba.ci[1], Number(r.ba.median), [-1, 8], !r.ba.gray, false));
-      tr.append("td").text(r.ba.worse);
     });
   }
 
@@ -167,7 +152,7 @@
   RP.tables = {
     init: function (paper, recipes, sets) {
       table1(paper.table1); table2(paper.table2); table3(recipes);
-      familyRecipes(paper.family_recipes); selectionRules(paper.selection_rules); credits(sets);
+      familyRecipes(paper.family_recipes); credits(sets);
     }
   };
 })();
