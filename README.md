@@ -4,7 +4,7 @@ Single-page site for the paper by Mario Koddenbrock, Christoph Lange and Erik Ro
 
 - **Recipe explorer.** All 26 preprocessing recipes, precomputed on 100 synthetic spectra and on 100 real spectra from three benchmark datasets. "Generate new" draws another precomputed spectrum. Each recipe shows its result in the benchmark.
 - **Main paper content.** All tables and figures of the main paper, in its order:
-  - Figs. 2 to 5 are redrawn as interactive charts; Fig. 1 is the paper's own figure. Every chart also opens the paper's figure.
+  - Figs. 1, 3, 4 and 6 are redrawn as interactive charts; Figs. 2 and 5 (the critical-difference diagrams) are the paper's own figures. Every chart also opens the paper's figure.
   - Tables 1 to 5 are HTML tables.
 
 Plain HTML, CSS and JavaScript with D3 from a CDN. There is no build step.
@@ -24,7 +24,7 @@ The site is static; these scripts produced what is in `data/` and `assets/figure
 ```bash
 # recipe outputs (needs raman-bench>=1.6.0 and a local copy of the RamanBench Hugging Face mirror)
 python tools/build_spectra.py --mirror <RamanBench mirror snapshot>
-# paper numbers: Tables 2, 4, 5 (and the ESI recipe ranks for the explorer) parsed from the paper's .tex, Figs. 2 to 5 from the analysis CSVs
+# paper numbers: Tables 2, 4, 5 (and the ESI recipe ranks for the explorer) parsed from the paper's .tex, Figs. 1, 3, 4 and 6 from the analysis CSVs
 python tools/build_paper_data.py --paper <paper repo> --native <analysis dir>/study1_GSB_merged/native
 # paper figures as SVG (poppler's pdftocairo)
 bash tools/build_figures.sh <paper repo>

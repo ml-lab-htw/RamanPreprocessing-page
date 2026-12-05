@@ -186,31 +186,8 @@
         <h2>The model matters more than the recipe</h2>
       </div>
 
-      <figure class="fig reveal" id="fig-absolute">
-        <div class="fig-head"><span class="fig-num">Fig. 1</span>
-          <span class="fig-claim">Without preprocessing the best model predicts most datasets well, a typical model far fewer.</span></div>
-        <div class="toolbar">
-          <span class="spacer"></span>
-          <button class="btn" type="button" data-zoom data-src="assets/figures/absolute_performance.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
-        </div>
-        <div class="panel paper-fig"><img src="assets/figures/absolute_performance.svg" alt="Best and median model per dataset without preprocessing: cross-validated R squared (Q squared) for regression, balanced accuracy for classification" loading="lazy"></div>
-        <figcaption class="fig-desc">One bar per dataset, sorted by the best model without preprocessing: (a) its median Q² (cross-validated R², pooled over the out-of-fold predictions) over the dataset's regression targets, (b) its balanced accuracy on each classification dataset (one target each). Bars start at chance (black): Q² = 0, which predicting the mean scores, and 1/K for K classes. Orange: the median model, the median over all models without preprocessing (per regression dataset, the median over its targets). Dashed lines: Q² = 0.90 and balanced accuracy = 0.80.</figcaption>
-      </figure>
-
-      <figure class="fig reveal" id="fig-variance">
-        <div class="fig-head"><span class="fig-num">Fig. 2</span>
-          <span class="fig-claim">The choice of model changes the score far more than the choice of recipe.</span></div>
-        <div class="toolbar">
-          <div class="seg align" id="var-legend" role="group" aria-label="Align a component"></div>
-          <span class="spacer"></span>
-          <button class="btn" type="button" data-zoom data-src="assets/figures/variance_shares.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
-        </div>
-        <div class="panel scroll-x"><svg class="chart" id="var-svg" role="img" aria-label="Variance shares of model, recipe and interaction"></svg></div>
-        <figcaption class="fig-desc">Among the TFMs the recipe share is larger only because the four models perform similarly. Shares of the variance in log RMSE (regression) or balanced accuracy (classification) across a target's configurations explained by the model, the recipe and their interaction, with the part of the interaction that fold-to-fold noise alone would produce shown separately, from a two-way ANOVA per target; the interaction exceeds the fold-to-fold noise (p &lt; 0.05) on all 106 regression and 11 of the 12 classification targets. Medians over targets (they need not add up to 100%), for all models and for the four TFMs alone. Click a component to line it up at the left in every row.</figcaption>
-      </figure>
-
       <figure class="fig reveal" id="fig-gap">
-        <div class="fig-head"><span class="fig-num">Fig. 3</span>
+        <div class="fig-head"><span class="fig-num">Fig. 1</span>
           <span class="fig-claim">The farther a model is from the best configuration without preprocessing, the more preprocessing moves it, but no model reaches the TFMs on raw spectra.</span></div>
         <div class="toolbar">
           <div class="seg" id="gap-seg" role="group" aria-label="Recipe choice">
@@ -228,6 +205,29 @@
         <div class="panel scroll-x"><svg class="chart" id="gap-svg" role="img" aria-label="Median RMSE above the best configuration per model"></svg></div>
         <figcaption class="fig-desc">Median RMSE of each model above the best of the 364 configurations of each regression target: without preprocessing, with the global recipe <code>bc_snv_avgpool</code>, with the recipe chosen per task by CV on the training folds, and with the oracle, the model's best recipe for each target chosen on the test folds (an upper bound).</figcaption>
       </figure>
+      <figure class="fig reveal" id="fig-absolute">
+        <div class="fig-head"><span class="fig-num">Fig. 2</span>
+          <span class="fig-claim">Without preprocessing the best model predicts most datasets well, a typical model far fewer.</span></div>
+        <div class="toolbar">
+          <span class="spacer"></span>
+          <button class="btn" type="button" data-zoom data-src="assets/figures/absolute_performance.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
+        </div>
+        <div class="panel paper-fig"><img src="assets/figures/absolute_performance.svg" alt="Best and median model per dataset without preprocessing: cross-validated R squared (Q squared) for regression, balanced accuracy for classification" loading="lazy"></div>
+        <figcaption class="fig-desc">One bar per dataset, sorted by the best model without preprocessing: (a) its median Q² (cross-validated R², pooled over the out-of-fold predictions) over the dataset's regression targets, (b) its balanced accuracy on each classification dataset (one target each). Bars start at chance (black): Q² = 0, which predicting the mean scores, and 1/K for K classes. Orange: the median model, the median over all models without preprocessing (per regression dataset, the median over its targets). Dashed lines: Q² = 0.90 and balanced accuracy = 0.80.</figcaption>
+      </figure>
+
+      <figure class="fig reveal" id="fig-variance">
+        <div class="fig-head"><span class="fig-num">Fig. 3</span>
+          <span class="fig-claim">The choice of model changes the score far more than the choice of recipe.</span></div>
+        <div class="toolbar">
+          <div class="seg align" id="var-legend" role="group" aria-label="Align a component"></div>
+          <span class="spacer"></span>
+          <button class="btn" type="button" data-zoom data-src="assets/figures/variance_shares.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
+        </div>
+        <div class="panel scroll-x"><svg class="chart" id="var-svg" role="img" aria-label="Variance shares of model, recipe and interaction"></svg></div>
+        <figcaption class="fig-desc">Among the TFMs the recipe share is larger only because the four models perform similarly. Shares of the variance in log RMSE (regression) or balanced accuracy (classification) across a target's configurations explained by the model, the recipe and their interaction, with the part of the interaction that fold-to-fold noise alone would produce shown separately, from a two-way ANOVA per target; the interaction exceeds the fold-to-fold noise (p &lt; 0.05) on all 106 regression and 11 of the 12 classification targets. Medians over targets (they need not add up to 100%), for all models and for the four TFMs alone. Click a component to line it up at the left in every row.</figcaption>
+      </figure>
+
     </div>
   </section>
 
@@ -252,6 +252,17 @@
         </div>
         <div class="panel scroll-x"><svg class="chart" id="effect-svg" role="img" aria-label="Effect map: change against no preprocessing per recipe and model family"></svg></div>
         <figcaption class="fig-desc">Scatter correction (<code>msc</code>, <code>emsc</code>) helps in regression but not in classification; smoothing alone, column-wise scaling, decimation and the second derivative bring little in either. Cells: median change against <code>none</code> over the (model, target) pairs of a family, in RMSE (%, 106 targets) or balanced accuracy (pp, 12 targets); blue is better, numbers mark changes of at least 5% or 2 pp. Whiskers: median over the pairs of all models with dataset-clustered 95% bootstrap interval, colored where it excludes zero. Right: median training time relative to <code>none</code>. Rows sorted by the regression median. Hover a cell for its numbers, click a row to open the recipe in the explorer.</figcaption>
+      </figure>
+      <figure class="fig reveal" id="fig-cd">
+        <div class="fig-head"><span class="fig-num">Fig. 5</span>
+          <span class="fig-claim">In regression nine of the 25 recipes rank significantly above no preprocessing and one below it, in classification seven, all containing SNV, and in neither task type can the leading recipes be ordered further.</span></div>
+        <div class="toolbar">
+          <span class="spacer"></span>
+          <button class="btn" type="button" data-zoom data-src="assets/figures/cd_diagram_regression.svg" title="Open the regression diagram as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Regression</button>
+          <button class="btn" type="button" data-zoom data-src="assets/figures/cd_diagram_classification.svg" title="Open the classification diagram as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Classification</button>
+        </div>
+        <div class="panel paper-fig narrow"><img src="assets/figures/cd_diagram_regression.svg" alt="Critical-difference diagram of the 26 recipes in regression" loading="lazy"><img src="assets/figures/cd_diagram_classification.svg" alt="Critical-difference diagram of the 26 recipes in classification" loading="lazy"></div>
+        <figcaption class="fig-desc">Critical-difference diagrams for regression (top) and classification (bottom): each recipe is placed at its mean rank over the (model, dataset family) blocks, a model's ranks on the targets of one family averaged first (1 = best), recipes joined by a bar are not significantly different at the 5% level (Nemenyi test), and bars that include <code>none</code> are gray. N: number of (model, dataset family) blocks.</figcaption>
       </figure>
 
       <figure class="fig reveal" id="tab-family">
@@ -279,7 +290,7 @@
       </figure>
 
       <figure class="fig reveal" id="fig-size">
-        <div class="fig-head"><span class="fig-num">Fig. 5</span>
+        <div class="fig-head"><span class="fig-num">Fig. 6</span>
           <span class="fig-claim">Per-task CV gains more than the global and family recipes at every dataset size.</span></div>
         <div class="toolbar">
           <div class="seg" id="size-legend" role="group" aria-label="Show or hide a rule"></div>
