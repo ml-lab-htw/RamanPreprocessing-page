@@ -312,6 +312,7 @@ dialog.lightbox .close {
 
 /* ---------- use / cite / footer ---------- */
 .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; counter-reset: rule; }
+.rule:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rule { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 18px 56px; position: relative; }
 .rule::before {
   counter-increment: rule; content: counter(rule); position: absolute; left: 18px; top: 16px; width: 26px; height: 26px; border-radius: 50%;

@@ -81,19 +81,6 @@ def _int(s):
     return None if s in ("--", "") else int(s)
 
 
-def recipe_ranks(paper: Path):
-    rows = tex_rows(paper / "tables" / "study1_recipe_ranks.tex")
-    out = []
-    for r in rows:
-        out.append({"recipe": r[0]["text"],
-                    "reg": {"median": float(num(r[1], r[2])), "text": num(r[1], r[2]), "iqr": interval(r[3]),
-                            "worse": int(r[4]["text"]), "significant": not r[1]["gray"]},
-                    "cls": {"median": float(num(r[5], r[6])), "text": num(r[5], r[6]), "iqr": interval(r[7]),
-                            "worse": int(r[8]["text"]), "significant": not r[5]["gray"]}})
-    assert len(out) == 25, len(out)
-    return out
-
-
 def family_recipes(paper: Path):
     rows = tex_rows(paper / "tables" / "family_recipes.tex")
     out = []
@@ -149,9 +136,10 @@ def effect_map(native: Path):
     assert len(order) == 25 and "none" not in order
     cells, summary = [], []
     for _, r in fam.iterrows():
-        rec = {"task": r.task_type, "recipe": r.recipe, "median": round(r.median_pct, 2),
-               "lo": round(r.median_lo_pct, 2), "hi": round(r.median_hi_pct, 2),
-               "worse": round(100 * r.share_worse_than_none, 1), "pairs": int(r.n_pairs)}
+        # 4 decimals: the page rounds again for display (one decimal, whole %), which must not round twice
+        rec = {"task": r.task_type, "recipe": r.recipe, "median": round(r.median_pct, 4),
+               "lo": round(r.median_lo_pct, 4), "hi": round(r.median_hi_pct, 4),
+               "worse": round(100 * r.share_worse_than_none, 4), "pairs": int(r.n_pairs)}
         (summary if r.family == "All models" else cells).append(rec if r.family == "All models" else
                                                                  {**rec, "family": r.family})
     time = eff[eff.task_type == "regression"].set_index("recipe").time_multiplier
@@ -213,7 +201,7 @@ def main():
     a = ap.parse_args()
     t1 = table1()
     check_table1(a.paper, t1)
-    out = {"table1": t1, "table2": table2(a.paper), "recipe_ranks": recipe_ranks(a.paper),
+    out = {"table1": t1, "table2": table2(a.paper),
            "family_recipes": family_recipes(a.paper),
            "effect_map": effect_map(a.native), "variance": variance(a.native), "model_gap": model_gap(a.native),
            "by_size": by_size(a.native)}

@@ -91,15 +91,6 @@
     });
   }
 
-  function iqrBar(lo, hi, med, dom, sig, betterNeg) {
-    const x = d3.scaleLinear().domain(dom).range([4, 146]).clamp(true);
-    const good = betterNeg ? med < 0 : med > 0;
-    const col = !sig ? RP.css("--faint") : good ? RP.css("--better") : RP.css("--worse");
-    return "<svg viewBox='0 0 150 18'><line x1='" + x(0) + "' x2='" + x(0) + "' y1='1' y2='17' stroke='" + RP.css("--line") + "'/>" +
-      "<rect x='" + x(lo) + "' y='6' width='" + Math.max(2, x(hi) - x(lo)) + "' height='6' rx='3' fill='" + col + "' opacity='.3'/>" +
-      "<circle cx='" + x(med) + "' cy='9' r='3.8' fill='" + col + "'/></svg>";
-  }
-
   function med(c) {
     return "<span class='" + (c.gray ? "gray" : "") + (c.bold ? " bold" : "") + "'>" + M(c.median) +
       "<span class='ci'>[" + M(c.ci[0]) + ", " + M(c.ci[1]) + "]</span></span>";

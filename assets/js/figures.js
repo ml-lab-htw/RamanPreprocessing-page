@@ -85,7 +85,7 @@
           if (!c) return;
           const s = SPEC[task];
           RP.tip("<span class='mono'>" + d.r + "</span> · " + RP.FAMILY_SHORT[d.f] + "<br><b>" + RP.sgn(c.median) + s.unit + "</b> " +
-            s.what + " [" + RP.sgn(c.lo) + ", " + RP.sgn(c.hi) + "]<br>worse than none on " + c.worse + "% of " + c.pairs + " pairs", ev);
+            s.what + " [" + RP.sgn(c.lo) + ", " + RP.sgn(c.hi) + "]<br>worse than none on " + Math.round(c.worse) + "% of " + c.pairs + " pairs", ev);
         });
         rg.select("line.ci").on("mousemove", null);
         rg.select("circle.med").on("mousemove", function (ev, r) {

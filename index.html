@@ -91,14 +91,15 @@
         In a large-scale benchmark, we apply 26 preprocessing recipes, fixed sequences of steps such as smoothing, baseline correction, and normalization, to 15 models, from partial least squares (PLS) to TFMs, on 118 regression and classification tasks across 46 public datasets.</p>
         <p>The model affects the error more than the recipe: even with its best recipe selected retrospectively, no other model clearly outperforms the TFMs on raw spectra.
         Preprocessing gains most for the models that are weakest without it and least for the TFMs; in regression, recipes with standard normal variate (SNV) or scatter correction help most, whereas the second derivative often worsens model performance.
-        Choosing the recipe per task by cross-validation yields the largest gains, but one recipe per model family is a cheaper default that also improves on no preprocessing, and predicting the recipe from dataset properties did not improve on this default.
+        Choosing the recipe per task by cross-validation yields the largest gains; a recipe chosen in advance is a cheaper default that also improves on no preprocessing, one per model family in regression and one for all models in classification.
+        Predicting the recipe from dataset properties did not improve on the family recipe.
         Machine learning on Raman spectra therefore still benefits from preprocessing, but less than from the choice of model.
         The 26 recipes are available in an open-source Python package with a scikit-learn interface, together with all code and the scores of every configuration.</p>
       </div>
       <div class="keys">
         <div class="key reveal"><b>70%</b><p>of the variance in regression RMSE across a target's configurations comes from the model, against 8% from the recipe (medians over targets).</p></div>
         <div class="key reveal"><b>−16.9%</b><p>median change in RMSE against no preprocessing when the recipe is chosen per task by CV inside the training folds.</p></div>
-        <div class="key reveal"><b>−7.9%</b><p>median change in RMSE from plain SNV over all (model, target) pairs, at almost no extra training time.</p></div>
+        <div class="key reveal"><b>−11.3%</b><p>median change in RMSE against no preprocessing with the family recipe, chosen in advance for each model family (Table 4).</p></div>
       </div>
     </div>
   </section>
@@ -159,21 +160,21 @@
         <div class="fig-head"><span class="fig-num">Table 1</span>
           <span class="fig-claim">Earlier studies fixed preprocessing, tuned it, or varied it on few datasets or model families; this work reports the effect of each of 26 recipes for 15 models from all 5 families on 118 targets.</span></div>
         <div class="panel scroll-x"><table class="data" id="t1"></table></div>
-        <figcaption class="fig-desc">Models with varied preprocessing: how many models of each family (chemometric and other linear models, kernel methods, tree ensembles, deep networks, foundation models) have their preprocessing varied. Recipe effects: whether the effect of each preprocessing option is reported, not only the result after tuning. For RamanBench the counts are those of its preprocessing sensitivity check.</figcaption>
+        <figcaption class="fig-desc">Datasets (targets): for RamanBench, those of its preprocessing sensitivity check. Recipes: number of preprocessing options compared (1: one pipeline for all models; Reiter et al.: per model). Models with varied preprocessing: number of models per family whose preprocessing the study varies (chemometric and other linear models, kernel methods, tree ensembles, deep networks, TFMs); Poth et al. also include two AutoML systems and Sutliff et al. Gaussian naive Bayes; the deep network of both is a small multilayer perceptron. Recipe effects: whether the effect of each preprocessing option is reported, not only the result after tuning.</figcaption>
       </figure>
 
       <figure class="fig reveal" id="tab2">
         <div class="fig-head"><span class="fig-num">Table 2</span>
           <span class="fig-claim">Three filters take the 162 targets of RamanBench v1 to the 118 targets of the benchmark.</span></div>
         <div class="panel scroll-x"><table class="data" id="t2"></table></div>
-        <figcaption class="fig-desc">The filters are applied from top to bottom, each to what the filters above it leave; the second and third are the exclusions used in RamanBench, decided on its model sweep. Removed: datasets and targets that the filter removes, a dataset counting once all of its targets are gone. RamanBench v1 admits only datasets with at least 10 labeled spectra and removes classes with fewer than 9 spectra, so no further size filter is applied.</figcaption>
+        <figcaption class="fig-desc">The filters are applied from top to bottom, each to what the filters above it leave; the second and third are the exclusions used in RamanBench, decided on its model sweep. Removed: datasets and targets that the filter removes, a dataset counting once all of its targets are gone; Remaining: datasets and targets after the filter, and the targets by task type.</figcaption>
       </figure>
 
       <figure class="fig reveal" id="tab3">
         <div class="fig-head"><span class="fig-num">Table 3</span>
           <span class="fig-claim">The 26 recipes range from single steps to multi-step pipelines and learned low-dimensional representations, with the unprocessed spectrum (none) as reference.</span></div>
         <div class="panel scroll-x"><table class="data matrix" id="t3"></table></div>
-        <figcaption class="fig-desc">Columns are the processing stages in the order in which they run, whatever the recipe's name. SG: Savitzky–Golay; AsLS, airPLS, arPLS: baseline correction; MSC, EMSC: (extended) multiplicative scatter correction; SNV: standard normal variate. GCU and LVSE are the RamanPFN-style representations, which replace the spectrum with low-dimensional features. Pooling takes the mean of each run of five channels, or every fifth channel. Click a recipe to open it in the explorer.</figcaption>
+        <figcaption class="fig-desc">Columns are the processing stages in the order in which they are applied, whatever the recipe's name; shaded cells mark the stages a recipe uses and name the method used, and • marks a stage with a single method. SG: Savitzky–Golay smoothing or derivative; AsLS, airPLS, arPLS: asymmetric least squares, adaptive iteratively reweighted penalized least squares and asymmetrically reweighted penalized least squares baseline correction; MSC, EMSC: multiplicative and extended multiplicative scatter correction; SNV: standard normal variate; GCU, LVSE: the RamanPFN-style representations, which replace the spectrum with low-dimensional features; pooling: the mean of each run of five adjacent channels, or every fifth channel, which shortens the spectrum fivefold. airPLS follows Eq. 9 of Zhang et al. (2010) as printed, a variant of the authors' reference implementation. Click a recipe to open it in the explorer.</figcaption>
       </figure>
     </div>
   </section>
@@ -203,7 +204,7 @@
           <button class="btn" type="button" data-zoom data-src="assets/figures/model_gap.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
         </div>
         <div class="panel scroll-x"><svg class="chart" id="gap-svg" role="img" aria-label="Median RMSE above the best configuration per model"></svg></div>
-        <figcaption class="fig-desc">Median RMSE of each model above the best of the 364 configurations of each regression target: without preprocessing, with the global recipe <code>bc_snv_avgpool</code>, with the recipe chosen per task by CV on the training folds, and with the oracle, the model's best recipe for each target chosen on the test folds (an upper bound).</figcaption>
+        <figcaption class="fig-desc">Median RMSE of each model above the best of the 364 (model, recipe) configurations of each regression target: without preprocessing, with the global recipe <code>bc_snv_avgpool</code>, with the recipe chosen per task by CV on the training folds, and with the oracle, the model's best recipe for each target chosen on the test folds (an upper bound, Table 4).</figcaption>
       </figure>
       <figure class="fig reveal" id="fig-absolute">
         <div class="fig-head"><span class="fig-num">Fig. 2</span>
@@ -213,7 +214,7 @@
           <button class="btn" type="button" data-zoom data-src="assets/figures/absolute_performance.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
         </div>
         <div class="panel paper-fig"><img src="assets/figures/absolute_performance.svg" alt="Best and median model per dataset without preprocessing: cross-validated R squared (Q squared) for regression, balanced accuracy for classification" loading="lazy"></div>
-        <figcaption class="fig-desc">One bar per dataset, sorted by the best model without preprocessing: (a) its median Q² (cross-validated R², pooled over the out-of-fold predictions) over the dataset's regression targets, (b) its balanced accuracy on each classification dataset (one target each). Bars start at chance (black): Q² = 0, which predicting the mean scores, and 1/K for K classes. Orange: the median model, the median over all models without preprocessing (per regression dataset, the median over its targets). Dashed lines: Q² = 0.90 and balanced accuracy = 0.80.</figcaption>
+        <figcaption class="fig-desc">One bar per dataset, sorted by the best model without preprocessing: (a) its median Q² over the dataset's regression targets, (b) its balanced accuracy on each classification dataset (one target each). Bars start at chance (black): Q² = 0, which predicting the mean scores, and 1/K for K classes. Orange: the median model, the median over all models without preprocessing (per regression dataset, the median over its targets). Dashed lines: Q² = 0.90 and balanced accuracy = 0.80.</figcaption>
       </figure>
 
       <figure class="fig reveal" id="fig-variance">
@@ -293,7 +294,7 @@
           <button class="btn" type="button" data-zoom data-src="assets/figures/selection_by_size.svg" title="Open the figure as printed in the paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper figure</button>
         </div>
         <div class="panel scroll-x"><svg class="chart" id="size-svg" role="img" aria-label="Selection rules by number of labeled spectra"></svg></div>
-        <figcaption class="fig-desc">Regression, 13 models (all but GBM, which predicts a constant on the smallest targets). Points: targets, median change in RMSE against <code>none</code> over the models, on a log-ratio axis; bars: group medians; numbers on top: share of targets worse than <code>none</code> (%). Groups by number of labeled spectra. Hover a point to link the three rules of that target; click a rule above to hide it.</figcaption>
+        <figcaption class="fig-desc">Points: targets, median change in RMSE against <code>none</code> over the models, on a log-ratio axis; bars: group medians; numbers on top: share of targets worse than <code>none</code> (%). Groups by number of labeled spectra (N: targets). Hover a point to link the three rules of that target; click a rule above to hide it.</figcaption>
       </figure>
     </div>
   </section>
@@ -303,13 +304,14 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Use it</div>
-        <h2>Four rules for a new Raman dataset</h2>
+        <h2>Rules for a new Raman dataset</h2>
       </div>
       <div class="rules">
-        <div class="rule reveal"><h3>Choose the model first</h3><p>It moves the error most: the model explains a median of 70% of the variance in regression RMSE, the recipe 8%. A TFM on the raw spectra is a sound default in both task types, though not TabICLv2, which needs preprocessing.</p></div>
-        <div class="rule reveal"><h3>Where the compute allows, choose per task by CV</h3><p>Inside the training folds. In regression it beats the family recipe on most (model, target) pairs, and for the chemometric models it is the reliable choice. Below 100 labeled spectra prefer it to a recipe chosen in advance.</p></div>
-        <div class="rule reveal"><h3>Otherwise start from the family recipe</h3><p><code>snv</code> for the chemometric models, <code>all</code> for the SVM at its default hyperparameters (<code>bc_sg_msc</code> when they are tuned), <code>prep_ensemble</code> for the tree ensembles, <code>bc_snv_avgpool</code> for the deep networks and <code>msc</code> for the TFMs, for which no recipe gains much. In classification, start from the global recipe, <code>sg_rubberband_snv</code>.</p></div>
-        <div class="rule reveal"><h3>Check a recipe chosen in advance against the unprocessed spectrum</h3><p>Also fit the model without preprocessing and keep the better of the two by cross-validation; per-task CV already compares every recipe with no preprocessing. Avoid the second derivative.</p></div>
+        <div class="rule reveal"><h3>Choose the model first</h3><p>Where hardware and prediction time allow, use a TFM on the raw spectra (except TabICLv2, which needs preprocessing).</p></div>
+        <div class="rule reveal"><h3>Where compute allows, choose the recipe per task by CV</h3><p>Inside the training folds; PLS, PCR and ridge need it most.</p></div>
+        <div class="rule reveal"><h3>Otherwise use a recipe chosen in advance</h3><p>The family recipe in regression (Table 4) and <code>sg_rubberband_snv</code> in classification, as cheap defaults.</p></div>
+        <div class="rule reveal"><h3>Avoid the second derivative</h3><p>And column-wise scaling, except for the SVM.</p></div>
+        <div class="rule reveal"><h3>Below 100 labeled spectra, choose the recipe per task</h3><p>Per-task CV leads at every dataset size, most clearly when data are scarce (Fig. 6).</p></div>
       </div>
       <div class="two" style="margin-top:28px">
         <div>

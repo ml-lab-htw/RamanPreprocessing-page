@@ -198,6 +198,7 @@
   const state = { set: "synthetic", i: 74, recipe: null, clean: false, overlay: false };
   let recipes, recipeMap, sets, paper, rawChart, procChart;
   const ranks = {};
+  const effects = {}; /* per recipe and task type: the whisker of Fig. 4, median over all models with its 95% interval */
 
   function setInfo() { return sets.find((s) => s.id === state.set); }
 
@@ -291,14 +292,14 @@
       "<small>" + label + "</small></div>" +
       "<svg viewBox='0 0 220 30' preserveAspectRatio='none'>" +
       "<line x1='" + x(0) + "' x2='" + x(0) + "' y1='2' y2='18' stroke='" + RP.css("--faint") + "' stroke-dasharray='2 2'/>" +
-      "<rect x='" + x(d.iqr[0]) + "' y='7' width='" + Math.max(2, x(d.iqr[1]) - x(d.iqr[0])) + "' height='6' rx='3' fill='" + col + "' opacity='.3'/>" +
+      "<rect x='" + x(d.ci[0]) + "' y='7' width='" + Math.max(2, x(d.ci[1]) - x(d.ci[0])) + "' height='6' rx='3' fill='" + col + "' opacity='.3'/>" +
       "<circle cx='" + x(d.median) + "' cy='10' r='4.5' fill='" + col + "' stroke='" + RP.css("--surface") + "' stroke-width='1.5'/>" +
       ticks + "</svg></div>";
   }
 
   function card(key) {
     const r = recipeMap[key];
-    const t4 = paper.recipe_ranks.find((d) => d.recipe === key);
+    const t4 = effects[key];
     const sAx = RP.json("data/" + state.set + "/axes.json");
     const el = d3.select("#recipe-card");
     sAx.then(function (ax) {
@@ -312,7 +313,7 @@
       if (!t4) {
         res = "<div class='rc-res'><span class='lbl'>In the benchmark</span><p class='rc-steps'>The reference. Every change in the paper is measured against the spectrum as supplied.</p></div>";
       } else {
-        res = "<div class='rc-res'><span class='lbl'>In the benchmark · median over (model, target) pairs</span>" +
+        res = "<div class='rc-res'><span class='lbl'>In the benchmark · median over (model, target) pairs with 95% interval (Fig. 4)</span>" +
           resultRow("RMSE · rank " + ranks[key].reg + " of 25 · worse on " + t4.reg.worse + "%", "%", t4.reg, -35, 12, true) +
           resultRow("balanced accuracy · worse on " + t4.cls.worse + "%", " pp", t4.cls, -4, 10, false) +
           "</div>";
@@ -344,7 +345,7 @@
       grp.selectAll("button").data(rs).join("button").attr("type", "button").attr("class", "rbtn")
         .attr("aria-pressed", "false")
         .html(function (d) {
-          const t = paper.recipe_ranks.find((x) => x.recipe === d.key);
+          const t = effects[d.key];
           const e = t ? "<span class='eff" + (t.reg.significant && t.reg.median < 0 ? " good" : "") + "'>" + RP.minus(t.reg.text) + "%</span>" : "<span class='eff'>ref</span>";
           return "<span>" + d.key + "</span>" + e;
         })
@@ -379,7 +380,12 @@
   async function init() {
     [recipes, sets, paper] = await Promise.all([RP.json("data/recipes.json"), RP.json("data/sets.json"), RP.json("data/paper.json")]);
     recipeMap = Object.fromEntries(recipes.recipes.map((r) => [r.key, r]));
-    paper.recipe_ranks.forEach(function (d, k) { ranks[d.recipe] = { reg: k + 1 }; }); /* the recipe ranks are sorted by the regression median */
+    paper.effect_map.order.forEach(function (k, i) { ranks[k] = { reg: i + 1 }; }); /* the rows of Fig. 4 are sorted by the regression median */
+    paper.effect_map.all_models.forEach(function (d) {
+      (effects[d.recipe] = effects[d.recipe] || {})[d.task === "regression" ? "reg" : "cls"] = {
+        median: d.median, text: Math.abs(d.median) < 0.05 ? "0.0" : (d.median > 0 ? "+" : "") + d.median.toFixed(1), ci: [d.lo, d.hi],
+        worse: Math.round(d.worse), significant: d.lo > 0 || d.hi < 0 };
+    });
     rawChart = SpecChart(document.getElementById("raw-chart"), 210);
     procChart = SpecChart(document.getElementById("proc-chart"), 280);
     rawChart.peers = [procChart]; procChart.peers = [rawChart];
