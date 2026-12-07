@@ -307,7 +307,7 @@
         <h2>Rules for a new Raman dataset</h2>
       </div>
       <div class="rules">
-        <div class="rule reveal"><h3>Choose the model first</h3><p>Where hardware and prediction time allow, use a TFM on the raw spectra (except TabICLv2, which needs preprocessing).</p></div>
+        <div class="rule reveal"><h3>Choose the model first</h3><p>Where hardware and prediction time allow, use a recent tabular foundation model.</p></div>
         <div class="rule reveal"><h3>Where compute allows, choose the recipe per task by CV</h3><p>Inside the training folds; PLS, PCR and ridge need it most.</p></div>
         <div class="rule reveal"><h3>Otherwise use a recipe chosen in advance</h3><p>The family recipe in regression (Table 4) and <code>sg_rubberband_snv</code> in classification, as cheap defaults.</p></div>
         <div class="rule reveal"><h3>Avoid the second derivative</h3><p>And column-wise scaling, except for the SVM.</p></div>
