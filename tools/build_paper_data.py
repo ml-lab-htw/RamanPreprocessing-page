@@ -109,7 +109,7 @@ def table1():
         ["Innocente et al. 2026", "3 (3)", "12", "–", "1", "–", "–", "–", "Yes", "Classification", "Raman", "Yes"],
         ["Khanam et al. 2026", "1 (1)", "1", "–", "–", "–", "–", "–", "No", "Classification", "FTIR", "Yes"],
         ["Lange et al. 2026", "1 (8)", "1", "1", "–", "2", "–", "–", "No", "Regression", "Raman", "Yes"],
-        ["Reiter et al. 2026", "66 (66)", "30–60", "2", "–", "1", "1", "1", "Yes", "Both", "NIR", "–"],
+        ["Reiter et al. 2026", "66 (66)", "30–60", "2", "–", "1", "1", "1", "No", "Both", "NIR", "–"],
         ["Deng et al. 2026", "6 (6)", "12", "1", "1", "1", "2", "–", "Yes", "Regression", "NIR", "Data only"],
         ["Koddenbrock et al. 2026 (RamanBench)", "60 (140)", "11", "3", "–", "–", "7", "–", "Yes", "Both", "Raman", "Yes"],
     ]
