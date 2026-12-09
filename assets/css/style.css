@@ -339,8 +339,8 @@ footer .funding { display: flex; flex-wrap: wrap; align-items: center; gap: 16px
 /* the logo keeps its own white ground in both themes; DFG asks for it unaltered */
 footer .dfg { flex: none; display: block; line-height: 0; background: #fff; border-radius: 8px; padding: 12px 16px; }
 footer .dfg img { height: 56px; width: auto; }
-footer .rb-logo { display: inline-block; margin: 2px 0 14px; padding: 14px 0; line-height: 0; }
-footer .rb-logo img { width: 180px; height: auto; }
+.hero-logo { line-height: 0; margin: 0 0 22px; }
+.hero-logo img { width: 240px; max-width: 100%; height: auto; }
 .only-dark { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .only-light { display: none; } :root:not([data-theme="light"]) .only-dark { display: inline; } }
 :root[data-theme="dark"] .only-light { display: none; }
