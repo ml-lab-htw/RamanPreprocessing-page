@@ -87,12 +87,12 @@
       </div>
       <div class="abstract">
         <p>Raman models now monitor bioreactors, identify bacteria, and screen body fluids for disease, and all of them depend on a preprocessing choice made before training.
-        Most evidence for that choice comes from studies involving few datasets and models, and tabular foundation models (TFMs), which have only recently proven strong on tabular data, have rarely been tested on Raman spectra.
-        In a large-scale benchmark, we apply 26 preprocessing recipes, fixed sequences of steps such as smoothing, baseline correction, and normalization, to 15 models, from partial least squares (PLS) to TFMs, on 118 regression and classification tasks across 46 public datasets.</p>
-        <p>The model affects the error more than the recipe: even with its best recipe selected retrospectively, no other model beats the TFMs on raw spectra.
+        Most evidence for that choice comes from studies involving few datasets and models. Tabular foundation models (TFMs), which have only recently proven strong on tabular data, have also rarely been tested on Raman spectra.
+        In a large-scale benchmark, we apply 26 preprocessing recipes, fixed sequences of steps such as smoothing, baseline correction, and normalization, to 15 models, from partial least squares (PLS) to TFMs, on 118 regression and classification tasks across 46 public datasets. We compare choosing a recipe in advance, one for all models or one per model family, with choosing it for each task by cross-validation on its training data.</p>
+        <p>Our results show that the model affects the error more than the recipe: even with the recipe that performs best on the test data, no other model beats the TFMs on raw spectra.
         Preprocessing gains most for the models that are weakest without it and least for the TFMs; in regression, recipes with standard normal variate (SNV) or scatter correction help most, whereas the second derivative often worsens model performance.
-        Choosing the recipe per task by cross-validation yields the largest gains; a recipe chosen in advance is a cheaper default that also improves on no preprocessing, one per model family in regression and one for all models in classification.
-        Predicting the recipe from dataset properties did not improve on the family recipe.
+        Choosing per task by cross-validation gains most; a recipe chosen in advance is a cheaper default that also improves on no preprocessing, one per model family in regression and one for all models in classification.
+        Predicting the recipe from dataset properties did not improve on the recipe per model family.
         Machine learning on Raman spectra therefore still benefits from preprocessing, but less than from the choice of model.
         The 26 recipes are available in an open-source Python package with a scikit-learn interface, together with all code and the scores of every configuration.</p>
       </div>
