@@ -87,9 +87,9 @@
       </div>
       <div class="abstract">
         <p>Raman models now monitor bioreactors, identify bacteria, and screen body fluids for disease, and all of them depend on a preprocessing choice made before training.
-        Most evidence for that choice comes from studies involving few datasets and models, and tabular foundation models (TFMs) have rarely been tested on Raman spectra.
+        Most evidence for that choice comes from studies involving few datasets and models, and tabular foundation models (TFMs), which have only recently proven strong on tabular data, have rarely been tested on Raman spectra.
         In a large-scale benchmark, we apply 26 preprocessing recipes, fixed sequences of steps such as smoothing, baseline correction, and normalization, to 15 models, from partial least squares (PLS) to TFMs, on 118 regression and classification tasks across 46 public datasets.</p>
-        <p>The model affects the error more than the recipe: even with its best recipe selected retrospectively, no other model clearly outperforms the TFMs on raw spectra.
+        <p>The model affects the error more than the recipe: even with its best recipe selected retrospectively, no other model beats the TFMs on raw spectra.
         Preprocessing gains most for the models that are weakest without it and least for the TFMs; in regression, recipes with standard normal variate (SNV) or scatter correction help most, whereas the second derivative often worsens model performance.
         Choosing the recipe per task by cross-validation yields the largest gains; a recipe chosen in advance is a cheaper default that also improves on no preprocessing, one per model family in regression and one for all models in classification.
         Predicting the recipe from dataset properties did not improve on the family recipe.
@@ -189,7 +189,7 @@
 
       <figure class="fig reveal" id="fig-gap">
         <div class="fig-head"><span class="fig-num">Fig. 1</span>
-          <span class="fig-claim">The farther a model is from the best configuration without preprocessing, the more preprocessing moves it, but no model reaches the TFMs on raw spectra.</span></div>
+          <span class="fig-claim">The farther a model is from the best configuration without preprocessing, the more preprocessing moves it, but no model reaches the best TFMs on raw spectra.</span></div>
         <div class="toolbar">
           <div class="seg" id="gap-seg" role="group" aria-label="Recipe choice">
             <button type="button" data-rule="all" aria-pressed="true">All four</button>
